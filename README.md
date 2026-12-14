@@ -150,6 +150,17 @@ The BOM check fails if a part has no Mouser number and no source. ERC and DRC al
 symbol or footprint is different from the library. Then update the design from
 the library in KiCad (Tools, Update Symbols from Library and Update Footprints from Library).
 
+### Two-piece RF shields
+
+Place one symbol for the frame and cover. Both heights use the same pads.
+The Mouser BOM lists the frame and cover separately under the same reference.
+The JLCPCB assembly file lists only the frame. Fit the cover by hand.
+
+The footprint shows the 2.15 mm Laird assembly by default. For the 7.2 mm TE
+assembly, select the TE symbol and switch both models in Footprint Properties,
+3D Models. Hide the Laird pair and show the TE pair. Check the selection after
+updating the footprint from the library.
+
 ## Add a part
 
 All new parts and all part changes go through a pull request.

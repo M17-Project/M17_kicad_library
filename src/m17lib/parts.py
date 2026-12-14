@@ -23,7 +23,9 @@ REQUIRED_BOM = ("manufacturer", "mpn", "datasheet")
 # Keys that map to KiCad built-in fields or control generation.
 BUILTIN = {"part_id", "symbol", "footprint", "value", "datasheet", "description", "in_bom"}
 # Order codes: only these fields. LCSC is the field that JLCPCB and KiKit expect.
-FIELD_NAMES = {"mpn": "MPN", "lcsc": "LCSC", "mouser": "Mouser", **ALT_FIELD_NAMES}
+FIELD_NAMES = {"mpn": "MPN", "lcsc": "LCSC", "mouser": "Mouser",
+               "cover_mpn": "Cover MPN", "cover_mouser": "Cover Mouser", "cover_lcsc": "Cover LCSC",
+               **ALT_FIELD_NAMES}
 
 
 class ValidationError(ValueError):
@@ -171,6 +173,12 @@ def _parse_part(raw: dict, library: str, source: str) -> tuple[Part, list[str]]:
     if datasheet and not datasheet.startswith("https://"):
         errors.append("datasheet must be an https:// URL of the official datasheet")
 
+    if values.get("type") == "rf_shield":
+        for key in ("cover_mpn", "cover_mouser"):
+            if not values.get(key):
+                errors.append(f"missing required field '{key}'")
+        if values.get("cover_lcsc") and not LCSC.match(values["cover_lcsc"]):
+            errors.append("invalid cover_lcsc")
     extra = {k: v for k, v in values.items() if k not in BUILTIN and v}
     extra.update(alt_fields)
     part = Part(

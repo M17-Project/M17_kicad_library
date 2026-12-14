@@ -97,3 +97,19 @@ def test_bom_csv_lists_alternates(tmp_path):
     alts = list(csv.DictReader((tmp_path / "alt.csv").open()))
     assert [(a["Alt MPN"], a["Alt Mouser Part Number"], a["Alt LCSC"]) for a in alts] == [
         ("NCP163ASN330T1G", "863-NCP163ASN330T1G", "C603656"), ("EX123", "", "C1")]
+
+
+def test_shield_order_includes_cover_but_assembly_only_places_frame(tmp_path):
+    import csv
+
+    rows = [{"Reference": ref, "Manufacturer": "Laird", "MPN": "frame", "Value": "frame",
+             "Footprint": "Lib:Shield", "Mouser": "739-F", "LCSC": "C1",
+             "Cover MPN": "cover", "Cover Mouser": "739-C", "Cover LCSC": "C2"}
+            for ref in ("SH1", "SH2")]
+    board.write_mouser_bom(rows, tmp_path / "order.csv")
+    board.write_jlcpcb_bom(rows, tmp_path / "assembly.csv")
+    with (tmp_path / "order.csv").open() as stream:
+        assert [(r["Mouser Part Number"], r["Quantity"]) for r in csv.DictReader(stream)] == [
+            ("739-C", "2"), ("739-F", "2")]
+    with (tmp_path / "assembly.csv").open() as stream:
+        assert [r["LCSC Part #"] for r in csv.DictReader(stream)] == ["C1"]

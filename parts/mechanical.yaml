@@ -80,3 +80,35 @@ parts:
   mpn: M20-7832046
   datasheet: https://content.harwin.com/asset/d6e23765-84b2-4c9c-8c92-6f718b2b03f9/DRG-00386-Technical-Drawing-Datasheet-M20-783-pdf.pdf
   description: 2x20 socket, 2.54 mm pitch, 8.5 mm high, through hole, vertical. Raspberry Pi GPIO header for a HAT (11 mm standoffs)
+
+- part_id: RF-SHIELD-LAIRD-BMI-S-209-F-20-R
+  type: rf_shield
+  symbol: Device:RFShield_TwoPieces
+  footprint: M17_Shields:RFShield_29.36x18.50mm
+  value: BMI-S-209-F-20-R
+  height: 2.15mm
+  manufacturer: Laird Technologies
+  mpn: BMI-S-209-F-20-R
+  mouser: 739-BMI-S-209-F-20-R
+  lcsc: C19237407
+  cover_mpn: BMI-S-209-C-20
+  cover_mouser: 739-BMI-S-209-C-20
+  cover_lcsc: C22460743
+  datasheet: https://www.laird.com/sites/default/files/2021-05/BMI-S-209-R-20-Sales.pdf
+  description: RF shield, 29.36 x 18.50 mm frame, 2.15 mm high with cover BMI-S-209-C-20. Connect the frame to GND
+
+- part_id: RF-SHIELD-TE-2118728-2
+  type: rf_shield
+  symbol: Device:RFShield_TwoPieces
+  footprint: M17_Shields:RFShield_29.36x18.50mm
+  value: 2118728-2
+  height: 7.2mm
+  manufacturer: TE Connectivity
+  mpn: 2118728-2
+  mouser: 571-2118728-2
+  lcsc: C5340858
+  cover_mpn: 2118727-2
+  cover_mouser: 571-2118727-2
+  cover_lcsc: C5167295
+  datasheet: https://www.te.com/en/product-2118728-2.html
+  description: RF shield, 29.36 x 18.50 mm frame, 7.2 mm high with cover 2118727-2. Connect the frame to GND

@@ -257,7 +257,12 @@ def write_mouser_bom(rows: list[dict[str, str]], csv_path: Path) -> None:
         writer = csv.writer(stream)
         writer.writerow(["Mouser Part Number", "Quantity", "Manufacturer", "MPN", "Description", "References",
                          "Alt Mouser Part Number", "Alt MPN"])
-        for mouser, items in group([r for r in rows if r.get("Mouser")], "Mouser").items():
+        # Order the snap-on cover separately. Only the frame goes to the assembly machine.
+        covers = [{"Reference": r["Reference"], "Manufacturer": r["Manufacturer"],
+                   "MPN": r["Cover MPN"], "Mouser": r["Cover Mouser"],
+                   "Description": "Cover for " + r["MPN"]}
+                  for r in rows if r.get("Cover Mouser")]
+        for mouser, items in group([r for r in rows if r.get("Mouser")] + covers, "Mouser").items():
             first = items[0]
             refs = ",".join(r["Reference"] for r in items)
             writer.writerow([mouser, len(items), first.get("Manufacturer", ""), first.get("MPN", ""),

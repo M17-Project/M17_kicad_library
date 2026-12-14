@@ -17,3 +17,31 @@ models:
     source: https://app.adam-tech.com/products/download/data_sheet/219105/rf2-04a-t-00-50-g-data-sheet.pdf
     design: models/SMA_AdamTech_RF2-04A-T-00-50-G_Vertical.sc
     note: Drawn by the M17 Project in SolidCraft from the dimensions in the Adam Tech drawing. Not copied from another model
+  - footprint: M17_Shields:RFShield_29.36x18.50mm
+    file: RFShield_Laird_Frame_BMI-S-209-F-20-R.step
+    owner: M17 Project
+    license: MIT
+    source: https://www.laird.com/sites/default/files/2021-05/BMI-S-209-R-20-Sales.pdf
+    design: models/RFShield_Laird_Frame_BMI-S-209-F-20-R.sc
+    note: Drawn in SolidCraft from the Laird drawing. The model simplifies the bends, latches and openings.
+  - footprint: M17_Shields:RFShield_29.36x18.50mm
+    file: RFShield_Laird_Cover_BMI-S-209-C-20.step
+    owner: M17 Project
+    license: MIT
+    source: https://www.laird.com/sites/default/files/2021-05/BMI-S-209-R-20-Sales.pdf
+    design: models/RFShield_Laird_Cover_BMI-S-209-C-20.sc
+    note: Drawn in SolidCraft from the Laird drawing. The model simplifies the bends, latches and openings.
+  - footprint: M17_Shields:RFShield_29.36x18.50mm
+    file: RFShield_TE_Frame_2118728-2.step
+    owner: M17 Project
+    license: MIT
+    source: https://www.te.com/en/product-2118728-2.html
+    design: models/RFShield_TE_Frame_2118728-2.sc
+    note: Drawn in SolidCraft from the TE drawing. The model simplifies the bends, latches and openings.
+  - footprint: M17_Shields:RFShield_29.36x18.50mm
+    file: RFShield_TE_Cover_2118727-2.step
+    owner: M17 Project
+    license: MIT
+    source: https://www.te.com/en/product-2118727-2.html
+    design: models/RFShield_TE_Cover_2118727-2.sc
+    note: Drawn in SolidCraft from the TE drawing. The model simplifies the bends, latches and openings.

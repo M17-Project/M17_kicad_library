@@ -161,6 +161,62 @@ assembly, select the TE symbol and switch both models in Footprint Properties,
 3D Models. Hide the Laird pair and show the TE pair. Check the selection after
 updating the footprint from the library.
 
+## RRU RF cards and socket
+
+The RRU uses the M.2 Key E mechanical interface with a custom pinout.
+**Use only RRU RF cards. Never insert an SSD or a Wi-Fi card. Pins 71 and 73 carry 5 V.**
+Remove power before you change cards.
+
+Choose one symbol from `M17_Mechanical` for each board.
+
+| Part | Board | Footprint in M17_Connectors |
+|---|---|---|
+| `RRU-RF-CARD-2230` | 22 × 30 × 0.8 mm RF card | `RRU_RF_Card_2230` |
+| `RRU-RF-CARD-2242` | 22 × 42 × 0.8 mm RF card | `RRU_RF_Card_2242` |
+| `RRU-RF-SOCKET-2199230-4` | Controller or test fixture | `RRU_RF_Socket_TE_2199230-4` |
+
+The card footprint includes the outline, mounting cutout and contacts.
+KiCad draws the PCB, so leave the bare card STEP model hidden on the card.
+On the socket, show one of the two hidden card models to check the available
+space. Allow for components and the shield separately. The STEP models show
+nominal dimensions. Use the [TE drawing](https://datasheet.lcsc.com/datasheet/pdf/87d9fca5272edbdb09f40bfd84104271.pdf?productCode=C2977809)
+for mechanical tolerances. The socket uses the two locating holes from
+drawing 2199230, revision B3, sheet 3 (1.1 and 1.6 mm). Both solder tabs
+share pad MP. The socket footprint includes two 2.2 mm non-plated holes for
+one movable M2 standoff. Fit it at the marking for the installed card.
+Leave the other hole empty. Keep both positions clear on both sides of
+the carrier for the standoff and screw head.
+
+| Card | Hole centre from footprint origin (mm) | From locating pin row (mm) |
+|---|---|---|
+| 2230 | X 0, Y 29.75 | 28.25 |
+| 2242 | X 0, Y 41.75 | 40.25 |
+
+### Pin assignment
+
+The card and socket use the same numbers. The key occupies positions 24
+through 31. Odd contacts are on the top of the card. RX and TX names refer
+to the controller. Each card defines the direction, drive mode and startup
+state of the GPIOs it uses. Leave unused pins open. A GPIO name does not
+guarantee that a particular controller routes that pin.
+
+| Contacts | Signals in the same order |
+|---|---|
+| 1, 7, 18, 33, 39, 45, 51, 57, 63, 69, 75 | GND |
+| 2, 4, 72, 74 | +3V3 |
+| 71, 73 | +5V |
+| 8, 10, 12, 14 | I2S_BCLK, I2S_WS, I2S_RX, I2S_TX |
+| 9, 11, 13 | SPI_SCK, SPI_MOSI, SPI_MISO |
+| 22, 32 | UART_RX, UART_TX |
+| 38, 40 | ID_SD, ID_SC for ID EEPROMs |
+| 42, 46 | RF_TX_EN, RF_RX_EN |
+| 48, 50 | RF_PPS, REF_10M |
+| 58, 60 | RF_SDA, RF_SCL for peripherals |
+| 15, 16, 17, 19, 20, 21, 23, 54, 56, 62 | GPIO0 through GPIO9 |
+| 3, 5, 6, 34, 35, 36, 37, 41, 43, 44 | GPIO10 through GPIO19 |
+| 47, 49, 52, 53, 55, 59, 61, 64, 65, 66 | GPIO20 through GPIO29 |
+| 67, 68, 70 | GPIO30 through GPIO32 |
+
 ## Add a part
 
 All new parts and all part changes go through a pull request.
@@ -372,6 +428,15 @@ designs. OpenHT uses this version through a submodule at a fixed commit.
 The MIT license (see `LICENSE`) applies to the tools, the part data, the symbols
 and the footprints in this repository, except as follows:
 
+- The Mr. Nibble artwork on the RRU RF socket comes from
+  [FART, by Vlastimil OK5VAS, Andreas OE3ANC and Wojciech SP5WWP](https://github.com/M17-Project/FART).
+  The single-colour adaptation adds hatching, changes the arm position and
+  adds a speech bubble. The artwork is licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The M.2 Key E card and socket footprints in `M17_Connectors` derive from
+  KiCad's `Connector_PCBEdge` library (KiCad library contributors). They
+  include the RRU models and changes to the card length or socket drill.
+  The footprints retain [CC-BY-SA 4.0 with the KiCad exception](https://www.kicad.org/libraries/license/).
 - The symbols in `base-symbols/` that are copies from the KiCad library keep the
   KiCad library license: CC-BY-SA 4.0 with an exception for designs that use them.
   Refer to the [KiCad library license](https://www.kicad.org/libraries/license/).

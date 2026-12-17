@@ -64,3 +64,17 @@ parts:
       mpn: HMC374E
       mouser: 584-HMC374E
       lcsc: C1525956
+
+- part_id: LFCN-490+
+  type: rf_filter
+  symbol: RF_Filter:LFCN-490
+  footprint: Filter:Filter_Mini-Circuits_FV1206
+  value: LFCN-490+
+  frequency_range: DC-490MHz
+  package: FV1206
+  lcsc: C3008205
+  mouser: 139-LFCN-490
+  manufacturer: Mini-Circuits
+  mpn: LFCN-490+
+  datasheet: https://www.minicircuits.com/pdfs/LFCN-490+.pdf
+  description: 50 ohm low-pass filter, DC to 490 MHz, FV1206

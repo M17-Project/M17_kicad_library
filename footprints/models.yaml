@@ -45,3 +45,38 @@ models:
     source: https://www.te.com/en/product-2118727-2.html
     design: models/RFShield_TE_Cover_2118727-2.sc
     note: Drawn in SolidCraft from the TE drawing. The model simplifies the bends, latches and openings.
+  - footprint: M17_Connectors:RRU_RF_Card_2230
+    file: RRU_M2_2230.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2230.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_Connectors:RRU_RF_Card_2242
+    file: RRU_M2_2242.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2242.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
+    file: RRU_M2_TE_2199230-4.step
+    owner: M17 Project
+    license: MIT
+    source: https://datasheet.lcsc.com/datasheet/pdf/87d9fca5272edbdb09f40bfd84104271.pdf?productCode=C2977809
+    design: models/RRU_M2_TE_2199230-4.sc
+    note: SolidCraft clearance model from TE drawing 2199230 rev. B3
+  - footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
+    file: RRU_M2_2230.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2230.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
+    file: RRU_M2_2242.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2242.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions

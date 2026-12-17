@@ -174,6 +174,7 @@ Choose one symbol from `M17_Mechanical` for each board.
 | `RRU-RF-CARD-2242` | 22 × 42 × 0.8 mm RF card | `RRU_RF_Card_2242` |
 | `RRU-RF-SOCKET-2199230-4` | Controller or test fixture | `RRU_RF_Socket_TE_2199230-4` |
 
+Insert the card with the components and shield facing up.
 The card footprint includes the outline, mounting cutout and contacts.
 KiCad draws the PCB, so leave the bare card STEP model hidden on the card.
 On the socket, show one of the two hidden card models to check the available

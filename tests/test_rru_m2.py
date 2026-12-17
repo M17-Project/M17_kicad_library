@@ -1,6 +1,9 @@
 """The RF cards and the RPU socket share a custom 67-contact Key E pinout."""
 
+import re
+
 from m17lib.cli import ROOT
+from m17lib.parts import valid_datasheet
 from m17lib.sexpr import find, find_all, parse
 
 CONTACTS = set(range(1, 76)) - set(range(24, 32))
@@ -20,16 +23,22 @@ def xy(pad):
 def test_rru_pinout():
     library = parse((ROOT / "base-symbols/M17_Base_Connectors.kicad_sym").read_text())
     symbols = {s[1]: s for s in find_all(library, "symbol")}
-    expected = dict.fromkeys((1, 7, 18, 33, 39, 45, 51, 57, 63, 69, 75), "GND")
-    expected.update(dict.fromkeys((2, 4, 72, 74), "+3V3"))
+    expected = dict.fromkeys((3, 4, 9, 10, 15, 16, 21, 22, 32, 33, 36, 39,
+                              40, 45, 48, 56, 59, 63, 67, 70, 71), "GND")
+    expected.update(dict.fromkeys((1, 2), "+3V3"))
+    expected.update(dict.fromkeys((72, 73, 74, 75), "+5V"))
     expected.update({
-        71: "+5V", 73: "+5V", 8: "I2S_BCLK", 10: "I2S_WS", 12: "I2S_RX", 14: "I2S_TX",
-        9: "SPI_SCK", 11: "SPI_MOSI", 13: "SPI_MISO", 22: "UART_RX", 32: "UART_TX",
-        38: "ID_SD", 40: "ID_SC", 42: "RF_TX_EN", 46: "RF_RX_EN", 48: "RF_PPS",
-        50: "REF_10M", 58: "RF_SDA", 60: "RF_SCL",
+        5: "ID_SD", 7: "ID_SC", 6: "RF_SDA", 8: "RF_SCL", 11: "RF_RESET",
+        12: "UART_RX", 14: "UART_TX", 17: "RF_TX_EN", 19: "RF_RX_EN",
+        38: "I2S_BCLK", 42: "I2S_RX", 44: "I2S_TX", 46: "I2S_WS",
+        51: "SPI_MOSI", 53: "SPI_MISO", 61: "SPI_SCK", 65: "REF_10M", 69: "RF_PPS",
     })
-    gpio = (15, 16, 17, 19, 20, 21, 23, 54, 56, 62, 3, 5, 6, 34, 35, 36, 37,
-            41, 43, 44, 47, 49, 52, 53, 55, 59, 61, 64, 65, 66, 67, 68, 70)
+    gpio = (13, 18, 20, 23, 34, 35, 37, 41, 43, 49, 50, 52, 60, 62, 47, 54,
+            58, 64, 66, 68, 55, 57)
+    alternates = {
+        34: "I2S_MCLK", 41: "I2S_RX2", 43: "I2S_TX2", 47: "SPI_CS1", 49: "SPI_CS0",
+        51: "SPI_IO0", 53: "SPI_IO1", 55: "SPI_IO2", 57: "SPI_IO3",
+    }
     expected.update({pin: f"GPIO{i}" for i, pin in enumerate(gpio)})
     assert set(expected) == CONTACTS
     for name in ("RRU_RF_Card", "RRU_RF_Socket"):
@@ -40,6 +49,32 @@ def test_rru_pinout():
             assert names.pop("MP") == "MP"
         assert names == {str(k): v for k, v in expected.items()}
         assert all(str(p[1]) == "passive" for p in pins)
+
+        assert {
+            int(find(p, "number")[1]): alt[1] for p in pins for alt in find_all(p, "alternate")
+        } == alternates
+
+    sheet = "${KIPRJMOD}/lib/docs/rru-rf-interface.html"
+    for name in (*CARDS, SOCKET):
+        path = ROOT / "footprints" / "M17_Connectors.pretty" / f"{name}.kicad_mod"
+        props = find_all(parse(path.read_text()), "property")
+        assert {p[1]: p[2] for p in props}["Datasheet"] == sheet
+        functions = {int(p[1]): find(p, "pinfunction")[1] for p in pads(name) if p[1].isdigit()}
+        assert functions == {k: f"{v}_{k}" for k, v in expected.items()}
+
+    assert valid_datasheet(sheet)
+    assert not valid_datasheet("${KIPRJMOD}/lib/docs/../test.html")
+    assert not valid_datasheet("${KIPRJMOD}/lib/docs/missing.html")
+    doc = (ROOT / "docs/rru-rf-interface.html").read_text()
+    rows = [re.findall(r"<td>(.*?)</td>", row) for row in doc.splitlines() if row.startswith('<tr id="p')]
+    assert len(rows) == len(CONTACTS)
+    assert {int(r[0]): r[2] for r in rows} == expected
+    assert {int(r[0]): r[3] for r in rows if r[3] != "—"} == alternates
+    generated = parse((ROOT / "symbols/M17_Mechanical.kicad_sym").read_text())
+    parts = [s for s in find_all(generated, "symbol") if s[1].startswith("RRU-RF-")]
+    assert len(parts) == 3
+    for part in parts:
+        assert {f[1]: f[2] for f in find_all(part, "property")}["Datasheet"] == sheet
 
 
 def test_rru_mating_geometry():

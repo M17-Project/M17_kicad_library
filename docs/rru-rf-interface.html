@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M17 RRU RF interface</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2vw;max-width:1560px;background:#101d29;color:#eaf3fa;font:16px/1.53 system-ui,sans-serif}
+header,section{margin:1rem 0 2rem}h1{font-size:clamp(28px,4vw,48px);line-height:1.15;margin:8px 0}h2{font-size:23px;margin:0 0 .4em}h3{font-size:18px}p{margin:.5em 0 1em}small,a{color:#86e3cf}small{font-weight:bold;letter-spacing:.13em}
+nav,div.controls{display:flex;gap:.45em;flex-wrap:wrap;margin:1em 0}a{margin-right:1em}button,input{color:inherit;background:#20384a;border:1px solid #66819a;border-radius:6px;padding:.65em .9em;font:inherit;cursor:pointer}input{cursor:text}button[aria-pressed=true]{color:#102537;background:#88e3cd}
+aside,#info{background:#1b3245;border-left:4px solid #79e1c8;padding:1em}aside{border-color:#ffb379;color:#ffe1bb}
+.scroll{overflow:auto}svg{display:block;width:100%;min-width:1020px}g{cursor:pointer}g:hover rect,g:focus rect{stroke:white;stroke-width:3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1em}article{padding:1em 1.3em;background:#182c3d;border-radius:8px}article h3{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6em;border-bottom:1px solid #365166;text-align:left}th{background:#20384a}td:not(:last-child){white-space:nowrap}tr:target,tr:hover{background:#27485d}
+@media print{body{color:black;background:white;font-size:10pt}a,aside,small,#info{color:black}button,input,nav{display:none}svg{min-width:0}article,aside,th,#info{background:white}tr,article{break-inside:avoid}.scroll{overflow:visible}table{font-size:8pt}td,th{padding:3px}}
+</style></head>
+<body><header><small>M17 PROJECT • RRU V2 • RF INTERFACE</small>
+<h1>RF card and RPU socket</h1>
+<p>67 contacts · 21 grounds · 22 GPIOs including shared functions · Key E · 2230 and 2242 cards</p>
+<aside><b>RRU RF modules only.</b> The connector uses the M.2 Key E form factor with a custom electrical pinout. Standard M.2 devices are incompatible.</aside>
+<nav><a href="#map">Contact map</a><a href="#power">Power budget</a><a href="#wiring">Board design</a><a href="#bus">Bus modes</a><a href="#pins">Pin table</a></nav></header>
+<section id="map"><h2>Contact map</h2>
+<p id="view">Card from above, fingers at the bottom. Both rows use the same viewing direction. Odd pins are on top. Even pins are on the bottom. Positions 24 to 31 form the key.</p>
+<div class="controls"><button id="side">Show socket</button><button data-mode="base" aria-pressed="true">Default</button><button data-mode="spi">Quad SPI and CS</button><button data-mode="audio">Extended I2S</button><button data-mode="sx">SX1255 example</button></div>
+<div class="scroll" id="drawing"></div>
+<div id="info" aria-live="polite">Select a contact to see its function. The table below also works without JavaScript.</div>
+<p>The map shows contact order. Use the library footprints for dimensions. In KiCad select an alternate function in the symbol pin table. The choice changes the displayed function. Configure the MCU and wire the corresponding peripheral separately.</p>
+</section>
+<section id="power"><h2>Power budget</h2>
+<p>TE specifies a maximum of 0.5 A per contact for the <a href="https://www.te.com/en/product-2199230-4.html">2199230-4 socket</a>. Multiplying by the contact count assumes equal current sharing. The last column uses 70% of that sum as a starting point for design.</p>
+<div class="scroll"><table><thead><tr><th>Supply</th><th>Pins</th><th>Contact sum</th><th>Power at that current</th><th>Provisional budget</th></tr></thead><tbody>
+<tr><td>3.3 V</td><td>1, 2</td><td>2 × 0.5 A = 1 A</td><td>3.3 W</td><td>0.70 A / 2.31 W</td></tr>
+<tr><td>5 V</td><td>72 to 75</td><td>4 × 0.5 A = 2 A</td><td>10 W</td><td>1.40 A / 7 W</td></tr></tbody></table></div>
+<p>These figures describe the connector. The RPU must specify the current it can supply. Check the regulator, current limit, copper, vias, contact resistance, voltage drop and temperature with both rails loaded. Measure startup current and TX peaks. Use a separate DC feed for the external power amplifier. The 5 V rail can supply a small on-card PA within the verified budget.</p></section>
+<section id="wiring"><h2>Board design</h2><div class="grid">
+<article><h3>RPU • socket</h3>
+<p>Use RRU-RF-SOCKET-2199230-4. Install one standoff in the hole for the selected card length. Connect both MP hold-down pads to ground. They are separate from the 67 contacts. Route by pin number. The card rotates 180° in the board plane when inserted.</p>
+<p>Use 3.3 V logic as the design target. Check thresholds and absolute ratings on both sides. Fit level translators if needed. Avoid driving an unpowered card. Keep TX disabled and GPIOs in a safe state until the controller reads the card ID and selects a compatible configuration.</p>
+<p>Route the clocks over continuous reference planes. Place any series damping at the driver. Put return vias close to transitions. Connect all power contacts with short paths of similar resistance.</p></article>
+<article><h3>RF module • edge fingers</h3>
+<p>Use RRU-RF-CARD-2230 or RRU-RF-CARD-2242 on a 0.8 mm PCB. Connect the ID EEPROM to pins 5 and 7. Check the combined pull-up resistance on the shared bus. Keep peripherals on pins 6 and 8. Document the supply requirements, pin directions, startup levels, clock source and active polarities.</p>
+<p>Leave unused signal pins open. Keep the PA off during startup. The SX1255 example uses GPIO1 and GPIO2 for the two attenuator latches, GPIO9 for chip select and GPIO12 and GPIO13 for the PLL. Pin 11 resets the SX1255. The card controls TX and RX through SPI. Pins 17 and 19 remain open on this card.</p></article></div></section>
+<section id="bus"><h2>Bus modes</h2><div class="grid">
+<article><h3>SPI and Quad SPI</h3>
+<p>For full duplex SPI the RPU drives SCK (61) and MOSI (51) and reads MISO (53). GPIO9 (49) and GPIO14 (47) can select two devices. Each device must release MISO when deselected.</p>
+<p>Quad SPI uses IO0 to IO3 on 51, 53, 55 and 57. A typical read sends a command and address, releases the lines for the agreed turnaround time and then receives data. During a write the RPU drives the payload. Agree on the number of lanes for each phase, dummy cycles and clock mode with the target. An FPGA can use an extra GPIO for FIFO ready.</p>
+<p>Check the MCU XSPI pin set and external memory use before assigning these contacts. Ordinary SPI with two spare GPIOs does not provide hardware Quad SPI.</p></article>
+<article><h3>I2S and digital I/Q</h3>
+<p>RX and TX refer to the RPU. Share BCLK (38) and WS (46) between RX (42) and TX (44) for full duplex. Use one data line for simplex. With two 32-bit slots at 48 kHz, BCLK is 3.072 MHz. A device that needs a 256 × sample rate clock uses 12.288 MHz on MCLK (34).</p>
+<p>Only one end drives BCLK and WS. The SX1255 in mode B2 drives both. I_OUT carries I and Q to RX and I_IN receives TX. It uses its own oscillator. For a codec the RPU may instead supply the clocks. RX2 (41) and TX2 (43) allow separate lanes with compatible hardware. TDM can share one lane if both ends agree on frame format and slots.</p>
+<p>One STM32H7R3 option uses SAI1 on PE2 (MCLK_A), PE5 (SCK_A), PE4 (FS_A), PE3 (SD_B, RX) and PE6 (SD_A, TX). Synchronize the two blocks. Verify the package, alternate functions, DMA and clock directions. Additional lanes need separate validation.</p></article></div>
+<p><a href="https://www.st.com/resource/en/datasheet/stm32h7r3l8.pdf">STM32H7R3 pin functions</a><a href="https://www.st.com/resource/en/application_note/an4760-introduction-to-quadspi-interface-for-stm32-mcus-and-mpus-stmicroelectronics.pdf">ST AN4760</a><a href="https://www.nxp.com/docs/en/user-manual/UM11732.pdf">I2S specification</a><a href="https://www.semtech.com/products/wireless-rf/lora-core/sx1255">SX1255</a></p></section>
+<section id="pins"><h2>Pin table</h2><p>The layer column refers to the RF card. The example column shows the SX1255 net or a dash for an unused contact. Shared functions replace the default GPIO or SPI role.</p>
+<label>Filter contacts <input type="search" placeholder="Pin, net or function"></label>
+<div class="scroll"><table id="contacts"><thead><tr><th>Pin</th><th>Layer</th><th>Signal</th><th>Alternate</th><th>SX1255</th><th>Direction</th><th>Use</th></tr></thead><tbody>
+<tr id="p1"><td>1</td><td>F.Cu</td><td>+3V3</td><td>—</td><td>+3V3</td><td>RPU → RF</td><td>Feed both contacts from the same regulated rail. Supply the EEPROM and low power logic.</td></tr>
+<tr id="p2"><td>2</td><td>B.Cu</td><td>+3V3</td><td>—</td><td>+3V3</td><td>RPU → RF</td><td>Feed both contacts from the same regulated rail. Supply the EEPROM and low power logic.</td></tr>
+<tr id="p3"><td>3</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p4"><td>4</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p5"><td>5</td><td>F.Cu</td><td>ID_SD</td><td>—</td><td>ID_SD</td><td>Both</td><td>Identification bus data. RF EEPROM at 0x50, PA at 0x51 (7-bit).</td></tr>
+<tr id="p6"><td>6</td><td>B.Cu</td><td>RF_SDA</td><td>—</td><td>—</td><td>Both</td><td>Peripheral I2C data for sensors, GPIO expanders and other card devices.</td></tr>
+<tr id="p7"><td>7</td><td>F.Cu</td><td>ID_SC</td><td>—</td><td>ID_SC</td><td>RPU → RF</td><td>Identification bus clock. Allow clock stretching where supported.</td></tr>
+<tr id="p8"><td>8</td><td>B.Cu</td><td>RF_SCL</td><td>—</td><td>—</td><td>RPU → RF</td><td>Peripheral I2C clock. Use a separate controller or bus from ID.</td></tr>
+<tr id="p9"><td>9</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p10"><td>10</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p11"><td>11</td><td>F.Cu</td><td>RF_RESET</td><td>—</td><td>SX_RESET</td><td>RPU → RF</td><td>Card reset. The SX1255 uses an active high pulse. Document polarity and timing for each card.</td></tr>
+<tr id="p12"><td>12</td><td>B.Cu</td><td>UART_RX</td><td>—</td><td>—</td><td>RF → RPU</td><td>Controller UART receive. Connect to the card TX output.</td></tr>
+<tr id="p13"><td>13</td><td>F.Cu</td><td>GPIO0</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p14"><td>14</td><td>B.Cu</td><td>UART_TX</td><td>—</td><td>—</td><td>RPU → RF</td><td>Controller UART transmit. Connect to the card RX input.</td></tr>
+<tr id="p15"><td>15</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p16"><td>16</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p17"><td>17</td><td>F.Cu</td><td>RF_TX_EN</td><td>—</td><td>—</td><td>RPU → RF</td><td>Optional active high transmit enable. Default low. Keep the transmitter disabled during reset.</td></tr>
+<tr id="p18"><td>18</td><td>B.Cu</td><td>GPIO1</td><td>—</td><td>ATT_LE1</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p19"><td>19</td><td>F.Cu</td><td>RF_RX_EN</td><td>—</td><td>—</td><td>RPU → RF</td><td>Optional active high receive enable. Define the allowed TX and RX states per card.</td></tr>
+<tr id="p20"><td>20</td><td>B.Cu</td><td>GPIO2</td><td>—</td><td>ATT_LE2</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p21"><td>21</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p22"><td>22</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p23"><td>23</td><td>F.Cu</td><td>GPIO3</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p32"><td>32</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p33"><td>33</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p34"><td>34</td><td>B.Cu</td><td>GPIO4</td><td>I2S_MCLK</td><td>—</td><td>Card profile</td><td>Optional system clock. Reserve an MCU MCLK output. Leave open if the card has its own oscillator.</td></tr>
+<tr id="p35"><td>35</td><td>F.Cu</td><td>GPIO5</td><td>—</td><td>SX_DIO3</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p36"><td>36</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p37"><td>37</td><td>F.Cu</td><td>GPIO6</td><td>—</td><td>SX_DIO1</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p38"><td>38</td><td>B.Cu</td><td>I2S_BCLK</td><td>—</td><td>I2S_BCLK</td><td>Clock source</td><td>Bit clock. The SX1255 drives it from CK_OUT in mode B2.</td></tr>
+<tr id="p39"><td>39</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p40"><td>40</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p41"><td>41</td><td>F.Cu</td><td>GPIO7</td><td>I2S_RX2</td><td>SX_DIO0</td><td>Card profile</td><td>Second sample lane from card to RPU. The SX1255 uses this pin for DIO0 instead.</td></tr>
+<tr id="p42"><td>42</td><td>B.Cu</td><td>I2S_RX</td><td>—</td><td>I2S_RX</td><td>RF → RPU</td><td>Receive samples. Connect card serial output to the controller input.</td></tr>
+<tr id="p43"><td>43</td><td>F.Cu</td><td>GPIO8</td><td>I2S_TX2</td><td>—</td><td>Card profile</td><td>Second sample lane from RPU to card. Requires matching peripheral support.</td></tr>
+<tr id="p44"><td>44</td><td>B.Cu</td><td>I2S_TX</td><td>—</td><td>I2S_TX</td><td>RPU → RF</td><td>Transmit samples. Connect controller output to the card serial input.</td></tr>
+<tr id="p45"><td>45</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p46"><td>46</td><td>B.Cu</td><td>I2S_WS</td><td>—</td><td>I2S_WS</td><td>Clock source</td><td>Word select or frame sync. The SX1255 drives it from DIO2.</td></tr>
+<tr id="p47"><td>47</td><td>F.Cu</td><td>GPIO14</td><td>SPI_CS1</td><td>—</td><td>Card profile</td><td>Optional second chip select. Use a defined inactive level at reset.</td></tr>
+<tr id="p48"><td>48</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p49"><td>49</td><td>F.Cu</td><td>GPIO9</td><td>SPI_CS0</td><td>SX_CS</td><td>Card profile</td><td>Optional primary chip select. Active low on the SX1255.</td></tr>
+<tr id="p50"><td>50</td><td>B.Cu</td><td>GPIO10</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p51"><td>51</td><td>F.Cu</td><td>SPI_MOSI</td><td>SPI_IO0</td><td>SPI_MOSI</td><td>RPU → RF</td><td>Controller data output. Bidirectional IO0 in Quad SPI.</td></tr>
+<tr id="p52"><td>52</td><td>B.Cu</td><td>GPIO11</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p53"><td>53</td><td>F.Cu</td><td>SPI_MISO</td><td>SPI_IO1</td><td>SPI_MISO</td><td>RF → RPU</td><td>Controller data input. Release when deselected. Bidirectional IO1 in Quad SPI.</td></tr>
+<tr id="p54"><td>54</td><td>B.Cu</td><td>GPIO15</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p55"><td>55</td><td>F.Cu</td><td>GPIO20</td><td>SPI_IO2</td><td>—</td><td>Card profile</td><td>Bidirectional data line 2 for Quad SPI.</td></tr>
+<tr id="p56"><td>56</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p57"><td>57</td><td>F.Cu</td><td>GPIO21</td><td>SPI_IO3</td><td>—</td><td>Card profile</td><td>Bidirectional data line 3 for Quad SPI.</td></tr>
+<tr id="p58"><td>58</td><td>B.Cu</td><td>GPIO16</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p59"><td>59</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p60"><td>60</td><td>B.Cu</td><td>GPIO12</td><td>—</td><td>PLL_LE</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p61"><td>61</td><td>F.Cu</td><td>SPI_SCK</td><td>—</td><td>SPI_SCK</td><td>RPU → RF</td><td>Serial clock for SPI and Quad SPI. Specify polarity, phase and maximum rate per device.</td></tr>
+<tr id="p62"><td>62</td><td>B.Cu</td><td>GPIO13</td><td>—</td><td>PLL_MUXOUT</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p63"><td>63</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p64"><td>64</td><td>B.Cu</td><td>GPIO17</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p65"><td>65</td><td>F.Cu</td><td>REF_10M</td><td>—</td><td>REF_10M</td><td>RPU → RF</td><td>Conditioned 10 MHz reference for the card PLL. Specify amplitude, bias and termination before connecting a source.</td></tr>
+<tr id="p66"><td>66</td><td>B.Cu</td><td>GPIO18</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p67"><td>67</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p68"><td>68</td><td>B.Cu</td><td>GPIO19</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Prefer slow control next to clocks.</td></tr>
+<tr id="p69"><td>69</td><td>F.Cu</td><td>RF_PPS</td><td>—</td><td>—</td><td>RPU → RF</td><td>One pulse per second for time alignment. Document the active edge and delay.</td></tr>
+<tr id="p70"><td>70</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p71"><td>71</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
+<tr id="p72"><td>72</td><td>B.Cu</td><td>+5V</td><td>—</td><td>+5V</td><td>RPU → RF</td><td>Feed all four contacts together. Use local regulation and filtering for sensitive RF circuits.</td></tr>
+<tr id="p73"><td>73</td><td>F.Cu</td><td>+5V</td><td>—</td><td>+5V</td><td>RPU → RF</td><td>Feed all four contacts together. Use local regulation and filtering for sensitive RF circuits.</td></tr>
+<tr id="p74"><td>74</td><td>B.Cu</td><td>+5V</td><td>—</td><td>+5V</td><td>RPU → RF</td><td>Feed all four contacts together. Use local regulation and filtering for sensitive RF circuits.</td></tr>
+<tr id="p75"><td>75</td><td>F.Cu</td><td>+5V</td><td>—</td><td>+5V</td><td>RPU → RF</td><td>Feed all four contacts together. Use local regulation and filtering for sensitive RF circuits.</td></tr>
+</tbody></table></div></section>
+<script>
+const $ = selector => document.querySelector(selector);
+const rows = Array.from(document.querySelectorAll('#contacts tbody tr'));
+let socket = false, mode = 'base';
+function draw() {
+  const x = n => socket ? 83 + (n-1)*18.2 : 1431 - (n-1)*18.2;
+  const key = x(27.5);
+  const labels = socket ? ['Odd','Even'] : ['F.Cu','B.Cu'];
+  let svg = `<svg viewBox="0 0 1460 414" xmlns="http://www.w3.org/2000/svg"><rect x="57" y="6" width="1399" height="398" fill="#192b3a" rx="8"/><rect x="${key-64}" y="6" width="128" height="398" fill="#101d29"/><text x="${key}" y="211" fill="#9db4c5" text-anchor="middle">KEY E</text><text x="5" y="115" fill="white">${labels[0]}</text><text x="5" y="300" fill="white">${labels[1]}</text>`;
+  for (const tr of rows) {
+    const [i, layer, name, alt, sx] = Array.from(tr.cells, c=>c.textContent);
+    let net = mode === 'sx' ? sx : name;
+    if ((mode === 'spi' && alt.startsWith('SPI')) || (mode === 'audio' && alt.startsWith('I2S'))) net = alt;
+    const color = net==='GND'?'#41566a':net==='—'?'#253848':net.startsWith('+')?'#ffae79':net.startsWith('I2S')?'#61e1c4':net.startsWith('SPI')?'#8ebcff':/^(RF_PPS|REF_10M)$/.test(net)?'#ffdf80':/^(ID_|RF_S)/.test(net)?'#d8aafa':net.startsWith('GPIO')?'#bdccd4':'#e9b9ba';
+    const ink = ['GND','—'].includes(net)?'white':'#102537';
+    svg += `<g tabindex="0" role="button" aria-label="Pin ${i} ${net}" transform="translate(${x(i)} ${i%2?18:216})"><rect y="0" x="-15" width="30" height="174" rx="4" fill="${color}"/><text x="0" y="23" text-anchor="middle" fill="${ink}">${i}</text><text transform="translate(5,102) rotate(-90)" text-anchor="middle" fill="${ink}">${net}</text></g>`;
+  }
+  $('#drawing').innerHTML = svg + '</svg>';
+  document.querySelectorAll('#drawing g').forEach((group,index)=>{
+    const show = () => { $('#info').textContent = Array.from(rows[index].cells,c=>c.textContent).join('  ·  '); };
+    group.onfocus = group.onclick = group.onmouseenter = show;
+  });
+}
+$('#side').onclick = () => {
+  socket = !socket;
+  $('#side').textContent = socket ? 'Show card' : 'Show socket';
+  $('#view').textContent = socket ? 'Socket footprint from above. Pin 1 is on the left. Both rows are on F.Cu of the RPU.' : 'Card from above. Pin 1 is on the right. Even contacts are on the underside.';
+  draw();
+};
+document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+  mode = button.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  draw();
+});
+$('input').oninput = e => {
+  const q = e.target.value.trim().toLowerCase();
+  rows.forEach(tr=>tr.hidden = !(tr.cells[0].textContent===q || Array.from(tr.cells).slice(1).some(c=>c.textContent.toLowerCase().includes(q))));
+};
+draw();
+</script></body></html>

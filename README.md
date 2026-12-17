@@ -11,7 +11,7 @@ one orderable component. The symbol has all the data for that component:
 - value and footprint,
 - manufacturer and manufacturer part number (MPN),
 - Mouser number (always) and LCSC number (if JLCPCB has the part),
-- the URL of the official datasheet.
+- the official datasheet URL or a local interface sheet in `lib/docs`.
 
 When you place an atomic part in a schematic, the BOM for that part is complete.
 You do not search for order numbers later.
@@ -163,9 +163,8 @@ updating the footprint from the library.
 
 ## RRU RF cards and socket
 
-The RRU uses the M.2 Key E mechanical interface with a custom pinout.
-**Use only RRU RF cards. Never insert an SSD or a Wi-Fi card. Pins 71 and 73 carry 5 V.**
-Remove power before you change cards.
+The RRU uses the M.2 Key E form factor with a custom electrical pinout.
+**Only insert RRU RF modules. Standard M.2 devices are incompatible.**
 
 Choose one symbol from `M17_Mechanical` for each board.
 
@@ -194,28 +193,15 @@ the carrier for the standoff and screw head.
 
 ### Pin assignment
 
-The card and socket use the same numbers. The key occupies positions 24
-through 31. Odd contacts are on the top of the card. RX and TX names refer
-to the controller. Each card defines the direction, drive mode and startup
-state of the GPIOs it uses. Leave unused pins open. A GPIO name does not
-guarantee that a particular controller routes that pin.
+Open the [RRU RF interface sheet](docs/rru-rf-interface.html) for the pin table,
+card and socket views, current budgets and wiring examples. With the library
+checked out as `lib` in the board project, press D over the symbol in KiCad
+to open the same local file. All three symbols use the same sheet.
 
-| Contacts | Signals in the same order |
-|---|---|
-| 1, 7, 18, 33, 39, 45, 51, 57, 63, 69, 75 | GND |
-| 2, 4, 72, 74 | +3V3 |
-| 71, 73 | +5V |
-| 8, 10, 12, 14 | I2S_BCLK, I2S_WS, I2S_RX, I2S_TX |
-| 9, 11, 13 | SPI_SCK, SPI_MOSI, SPI_MISO |
-| 22, 32 | UART_RX, UART_TX |
-| 38, 40 | ID_SD, ID_SC for ID EEPROMs |
-| 42, 46 | RF_TX_EN, RF_RX_EN |
-| 48, 50 | RF_PPS, REF_10M |
-| 58, 60 | RF_SDA, RF_SCL for peripherals |
-| 15, 16, 17, 19, 20, 21, 23, 54, 56, 62 | GPIO0 through GPIO9 |
-| 3, 5, 6, 34, 35, 36, 37, 41, 43, 44 | GPIO10 through GPIO19 |
-| 47, 49, 52, 53, 55, 59, 61, 64, 65, 66 | GPIO20 through GPIO29 |
-| 67, 68, 70 | GPIO30 through GPIO32 |
+The key occupies positions 24 through 31. Odd contacts are on top of the
+card. RX and TX names refer to the controller. Leave unused signal pins open.
+The GPIO alternates describe shared contacts. Check MCU routing and peripheral
+support before using a function.
 
 ## Add a part
 

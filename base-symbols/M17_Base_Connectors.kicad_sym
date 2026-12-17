@@ -40,7 +40,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pcisig.com/specifications"
+		(property "Datasheet" "${KIPRJMOD}/lib/docs/rru-rf-interface.html"
 			(at 0 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51,7 +51,7 @@
 				)
 			)
 		)
-		(property "Description" "RRU RF card edge, custom Key E pinout"
+		(property "Description" "RRU RF card edge, custom pinout"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -99,9 +99,9 @@
 		)
 		(symbol "RRU_RF_Card_1_1"
 			(pin passive line
-				(at 0 -48.26 90)
+				(at 0 48.26 270)
 				(length 2.54)
-				(name "GND"
+				(name "+3V3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -119,6 +119,7 @@
 			(pin passive line
 				(at 0 48.26 270)
 				(length 2.54)
+				(hide yes)
 				(name "+3V3"
 					(effects
 						(font
@@ -135,9 +136,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 10.16 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO10"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -153,10 +154,10 @@
 				)
 			)
 			(pin passive line
-				(at 0 48.26 270)
+				(at 0 -48.26 90)
 				(length 2.54)
 				(hide yes)
-				(name "+3V3"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -172,9 +173,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 7.62 0)
+				(at -25.4 38.1 0)
 				(length 2.54)
-				(name "GPIO11"
+				(name "ID_SD"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -190,9 +191,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -20.32 180)
+				(at -25.4 27.94 0)
 				(length 2.54)
-				(name "GPIO12"
+				(name "RF_SDA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -208,10 +209,9 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 35.56 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "ID_SC"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -227,9 +227,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 7.62 180)
+				(at -25.4 25.4 0)
 				(length 2.54)
-				(name "I2S_BCLK"
+				(name "RF_SCL"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -237,168 +237,6 @@
 					)
 				)
 				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -12.7 0)
-				(length 2.54)
-				(name "SPI_SCK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 5.08 180)
-				(length 2.54)
-				(name "I2S_WS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -15.24 0)
-				(length 2.54)
-				(name "SPI_MOSI"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 2.54 180)
-				(length 2.54)
-				(name "I2S_RX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -17.78 0)
-				(length 2.54)
-				(name "SPI_MISO"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 0 180)
-				(length 2.54)
-				(name "I2S_TX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -20.32 0)
-				(length 2.54)
-				(name "GPIO0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 -22.86 180)
-				(length 2.54)
-				(name "GPIO1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -22.86 0)
-				(length 2.54)
-				(name "GPIO2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -417,6 +255,171 @@
 						)
 					)
 				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 17.78 0)
+				(length 2.54)
+				(name "RF_RESET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -7.62 0)
+				(length 2.54)
+				(name "UART_RX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 10.16 0)
+				(length 2.54)
+				(name "GPIO0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -10.16 0)
+				(length 2.54)
+				(name "UART_TX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 15.24 0)
+				(length 2.54)
+				(name "RF_TX_EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 25.4 15.24 180)
+				(length 2.54)
+				(name "GPIO1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "18"
 					(effects
 						(font
@@ -426,9 +429,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -25.4 0)
+				(at -25.4 12.7 0)
 				(length 2.54)
-				(name "GPIO3"
+				(name "RF_RX_EN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -444,9 +447,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -5.08 180)
+				(at 25.4 12.7 180)
 				(length 2.54)
-				(name "GPIO4"
+				(name "GPIO2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -462,9 +465,10 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -27.94 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO5"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -480,9 +484,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -7.62 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "UART_RX"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -498,9 +503,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -30.48 0)
+				(at 25.4 10.16 180)
 				(length 2.54)
-				(name "GPIO6"
+				(name "GPIO3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -516,9 +521,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -10.16 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "UART_TX"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -553,9 +559,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -12.7 180)
+				(at 25.4 38.1 180)
 				(length 2.54)
-				(name "GPIO13"
+				(name "GPIO4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -569,11 +575,12 @@
 						)
 					)
 				)
+				(alternate "I2S_MCLK" passive line)
 			)
 			(pin passive line
-				(at -25.4 33.02 0)
+				(at 25.4 7.62 180)
 				(length 2.54)
-				(name "GPIO14"
+				(name "GPIO5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -589,9 +596,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -15.24 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO15"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -607,9 +615,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 30.48 0)
+				(at 25.4 5.08 180)
 				(length 2.54)
-				(name "GPIO16"
+				(name "GPIO6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -625,9 +633,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 38.1 180)
+				(at 25.4 35.56 180)
 				(length 2.54)
-				(name "ID_SD"
+				(name "I2S_BCLK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -662,9 +670,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 35.56 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "ID_SC"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -680,9 +689,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 27.94 0)
+				(at 25.4 25.4 180)
 				(length 2.54)
-				(name "GPIO17"
+				(name "GPIO7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -696,11 +705,12 @@
 						)
 					)
 				)
+				(alternate "I2S_RX2" passive line)
 			)
 			(pin passive line
-				(at 25.4 33.02 180)
+				(at 25.4 30.48 180)
 				(length 2.54)
-				(name "RF_TX_EN"
+				(name "I2S_RX"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -716,9 +726,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 25.4 0)
+				(at 25.4 22.86 180)
 				(length 2.54)
-				(name "GPIO18"
+				(name "GPIO8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -732,11 +742,12 @@
 						)
 					)
 				)
+				(alternate "I2S_TX2" passive line)
 			)
 			(pin passive line
-				(at 25.4 -38.1 180)
+				(at 25.4 27.94 180)
 				(length 2.54)
-				(name "GPIO19"
+				(name "I2S_TX"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -771,9 +782,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -35.56 180)
+				(at 25.4 33.02 180)
 				(length 2.54)
-				(name "RF_RX_EN"
+				(name "I2S_WS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -789,9 +800,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -35.56 0)
+				(at -25.4 -33.02 0)
 				(length 2.54)
-				(name "GPIO20"
+				(name "GPIO14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -805,11 +816,13 @@
 						)
 					)
 				)
+				(alternate "SPI_CS1" passive line)
 			)
 			(pin passive line
-				(at 25.4 -33.02 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "RF_PPS"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -825,9 +838,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -38.1 0)
+				(at -25.4 -30.48 0)
 				(length 2.54)
-				(name "GPIO21"
+				(name "GPIO9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -841,11 +854,12 @@
 						)
 					)
 				)
+				(alternate "SPI_CS0" passive line)
 			)
 			(pin passive line
-				(at 25.4 -27.94 180)
+				(at 25.4 -2.54 180)
 				(length 2.54)
-				(name "REF_10M"
+				(name "GPIO10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -861,10 +875,9 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 -20.32 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "SPI_MOSI"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -878,11 +891,12 @@
 						)
 					)
 				)
+				(alternate "SPI_IO0" passive line)
 			)
 			(pin passive line
-				(at -25.4 43.18 0)
+				(at 25.4 -5.08 180)
 				(length 2.54)
-				(name "GPIO22"
+				(name "GPIO11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -898,9 +912,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 40.64 0)
+				(at -25.4 -22.86 0)
 				(length 2.54)
-				(name "GPIO23"
+				(name "SPI_MISO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -914,11 +928,12 @@
 						)
 					)
 				)
+				(alternate "SPI_IO1" passive line)
 			)
 			(pin passive line
-				(at 25.4 15.24 180)
+				(at 25.4 -7.62 180)
 				(length 2.54)
-				(name "GPIO7"
+				(name "GPIO15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -934,9 +949,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 38.1 0)
+				(at -25.4 -25.4 0)
 				(length 2.54)
-				(name "GPIO24"
+				(name "GPIO20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -950,11 +965,13 @@
 						)
 					)
 				)
+				(alternate "SPI_IO2" passive line)
 			)
 			(pin passive line
-				(at 25.4 17.78 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO8"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -962,6 +979,43 @@
 					)
 				)
 				(number "56"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -27.94 0)
+				(length 2.54)
+				(name "GPIO21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "57"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "SPI_IO3" passive line)
+			)
+			(pin passive line
+				(at 25.4 -10.16 180)
+				(length 2.54)
+				(name "GPIO16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "58"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -980,42 +1034,6 @@
 						)
 					)
 				)
-				(number "57"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 27.94 180)
-				(length 2.54)
-				(name "RF_SDA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "58"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 22.86 0)
-				(length 2.54)
-				(name "GPIO25"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
 				(number "59"
 					(effects
 						(font
@@ -1025,9 +1043,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 25.4 180)
+				(at 25.4 -17.78 180)
 				(length 2.54)
-				(name "RF_SCL"
+				(name "GPIO12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1043,9 +1061,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 20.32 0)
+				(at -25.4 -17.78 0)
 				(length 2.54)
-				(name "GPIO26"
+				(name "SPI_SCK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1061,9 +1079,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 22.86 180)
+				(at 25.4 -20.32 180)
 				(length 2.54)
-				(name "GPIO9"
+				(name "GPIO13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1098,9 +1116,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 43.18 180)
+				(at 25.4 -22.86 180)
 				(length 2.54)
-				(name "GPIO27"
+				(name "GPIO17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1116,9 +1134,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 17.78 0)
+				(at -25.4 2.54 0)
 				(length 2.54)
-				(name "GPIO28"
+				(name "REF_10M"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1134,9 +1152,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -2.54 0)
+				(at 25.4 -25.4 180)
 				(length 2.54)
-				(name "GPIO29"
+				(name "GPIO18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1144,42 +1162,6 @@
 					)
 				)
 				(number "66"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 15.24 0)
-				(length 2.54)
-				(name "GPIO30"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "67"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -5.08 0)
-				(length 2.54)
-				(name "GPIO31"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "68"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1198,6 +1180,42 @@
 						)
 					)
 				)
+				(number "67"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 25.4 -27.94 180)
+				(length 2.54)
+				(name "GPIO19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "68"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 0.0 0)
+				(length 2.54)
+				(name "RF_PPS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "69"
 					(effects
 						(font
@@ -1207,9 +1225,10 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -7.62 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO32"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1217,6 +1236,25 @@
 					)
 				)
 				(number "70"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "71"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1234,7 +1272,7 @@
 						)
 					)
 				)
-				(number "71"
+				(number "72"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1243,17 +1281,17 @@
 				)
 			)
 			(pin passive line
-				(at 0 48.26 270)
+				(at -25.4 -40.64 0)
 				(length 2.54)
 				(hide yes)
-				(name "+3V3"
+				(name "+5V"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "72"
+				(number "73"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1271,25 +1309,6 @@
 						)
 					)
 				)
-				(number "73"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 48.26 270)
-				(length 2.54)
-				(hide yes)
-				(name "+3V3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
 				(number "74"
 					(effects
 						(font
@@ -1299,10 +1318,10 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 -43.18 0)
 				(length 2.54)
 				(hide yes)
-				(name "GND"
+				(name "+5V"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1358,7 +1377,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.te.com/en/product-2199230-4.html"
+		(property "Datasheet" "${KIPRJMOD}/lib/docs/rru-rf-interface.html"
 			(at 0 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1369,7 +1388,7 @@
 				)
 			)
 		)
-		(property "Description" "RRU RF slot, custom Key E pinout"
+		(property "Description" "RRU RF slot, custom pinout"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1417,9 +1436,9 @@
 		)
 		(symbol "RRU_RF_Socket_1_1"
 			(pin passive line
-				(at 0 -48.26 90)
+				(at 0 48.26 270)
 				(length 2.54)
-				(name "GND"
+				(name "+3V3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1437,6 +1456,7 @@
 			(pin passive line
 				(at 0 48.26 270)
 				(length 2.54)
+				(hide yes)
 				(name "+3V3"
 					(effects
 						(font
@@ -1453,9 +1473,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 10.16 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO10"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1471,10 +1491,10 @@
 				)
 			)
 			(pin passive line
-				(at 0 48.26 270)
+				(at 0 -48.26 90)
 				(length 2.54)
 				(hide yes)
-				(name "+3V3"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1490,9 +1510,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 7.62 0)
+				(at -25.4 38.1 0)
 				(length 2.54)
-				(name "GPIO11"
+				(name "ID_SD"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1508,9 +1528,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -20.32 180)
+				(at -25.4 27.94 0)
 				(length 2.54)
-				(name "GPIO12"
+				(name "RF_SDA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1526,10 +1546,9 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 35.56 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "ID_SC"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1545,9 +1564,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 7.62 180)
+				(at -25.4 25.4 0)
 				(length 2.54)
-				(name "I2S_BCLK"
+				(name "RF_SCL"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1555,168 +1574,6 @@
 					)
 				)
 				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -12.7 0)
-				(length 2.54)
-				(name "SPI_SCK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 5.08 180)
-				(length 2.54)
-				(name "I2S_WS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -15.24 0)
-				(length 2.54)
-				(name "SPI_MOSI"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 2.54 180)
-				(length 2.54)
-				(name "I2S_RX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -17.78 0)
-				(length 2.54)
-				(name "SPI_MISO"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 0 180)
-				(length 2.54)
-				(name "I2S_TX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -20.32 0)
-				(length 2.54)
-				(name "GPIO0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 -22.86 180)
-				(length 2.54)
-				(name "GPIO1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -22.86 0)
-				(length 2.54)
-				(name "GPIO2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1735,6 +1592,171 @@
 						)
 					)
 				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 17.78 0)
+				(length 2.54)
+				(name "RF_RESET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -7.62 0)
+				(length 2.54)
+				(name "UART_RX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 10.16 0)
+				(length 2.54)
+				(name "GPIO0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -10.16 0)
+				(length 2.54)
+				(name "UART_TX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 15.24 0)
+				(length 2.54)
+				(name "RF_TX_EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 25.4 15.24 180)
+				(length 2.54)
+				(name "GPIO1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "18"
 					(effects
 						(font
@@ -1744,9 +1766,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -25.4 0)
+				(at -25.4 12.7 0)
 				(length 2.54)
-				(name "GPIO3"
+				(name "RF_RX_EN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1762,9 +1784,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -5.08 180)
+				(at 25.4 12.7 180)
 				(length 2.54)
-				(name "GPIO4"
+				(name "GPIO2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1780,9 +1802,10 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -27.94 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO5"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1798,9 +1821,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -7.62 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "UART_RX"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1816,9 +1840,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -30.48 0)
+				(at 25.4 10.16 180)
 				(length 2.54)
-				(name "GPIO6"
+				(name "GPIO3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1834,9 +1858,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -10.16 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "UART_TX"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1871,9 +1896,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -12.7 180)
+				(at 25.4 38.1 180)
 				(length 2.54)
-				(name "GPIO13"
+				(name "GPIO4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1887,11 +1912,12 @@
 						)
 					)
 				)
+				(alternate "I2S_MCLK" passive line)
 			)
 			(pin passive line
-				(at -25.4 33.02 0)
+				(at 25.4 7.62 180)
 				(length 2.54)
-				(name "GPIO14"
+				(name "GPIO5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1907,9 +1933,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -15.24 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO15"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1925,9 +1952,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 30.48 0)
+				(at 25.4 5.08 180)
 				(length 2.54)
-				(name "GPIO16"
+				(name "GPIO6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1943,9 +1970,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 38.1 180)
+				(at 25.4 35.56 180)
 				(length 2.54)
-				(name "ID_SD"
+				(name "I2S_BCLK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1980,9 +2007,10 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 35.56 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "ID_SC"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1998,9 +2026,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 27.94 0)
+				(at 25.4 25.4 180)
 				(length 2.54)
-				(name "GPIO17"
+				(name "GPIO7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2014,11 +2042,12 @@
 						)
 					)
 				)
+				(alternate "I2S_RX2" passive line)
 			)
 			(pin passive line
-				(at 25.4 33.02 180)
+				(at 25.4 30.48 180)
 				(length 2.54)
-				(name "RF_TX_EN"
+				(name "I2S_RX"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2034,9 +2063,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 25.4 0)
+				(at 25.4 22.86 180)
 				(length 2.54)
-				(name "GPIO18"
+				(name "GPIO8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2050,11 +2079,12 @@
 						)
 					)
 				)
+				(alternate "I2S_TX2" passive line)
 			)
 			(pin passive line
-				(at 25.4 -38.1 180)
+				(at 25.4 27.94 180)
 				(length 2.54)
-				(name "GPIO19"
+				(name "I2S_TX"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2089,9 +2119,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -35.56 180)
+				(at 25.4 33.02 180)
 				(length 2.54)
-				(name "RF_RX_EN"
+				(name "I2S_WS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2107,9 +2137,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -35.56 0)
+				(at -25.4 -33.02 0)
 				(length 2.54)
-				(name "GPIO20"
+				(name "GPIO14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2123,11 +2153,13 @@
 						)
 					)
 				)
+				(alternate "SPI_CS1" passive line)
 			)
 			(pin passive line
-				(at 25.4 -33.02 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "RF_PPS"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2143,9 +2175,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -38.1 0)
+				(at -25.4 -30.48 0)
 				(length 2.54)
-				(name "GPIO21"
+				(name "GPIO9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2159,11 +2191,12 @@
 						)
 					)
 				)
+				(alternate "SPI_CS0" passive line)
 			)
 			(pin passive line
-				(at 25.4 -27.94 180)
+				(at 25.4 -2.54 180)
 				(length 2.54)
-				(name "REF_10M"
+				(name "GPIO10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2179,10 +2212,9 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 -20.32 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "SPI_MOSI"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2196,11 +2228,12 @@
 						)
 					)
 				)
+				(alternate "SPI_IO0" passive line)
 			)
 			(pin passive line
-				(at -25.4 43.18 0)
+				(at 25.4 -5.08 180)
 				(length 2.54)
-				(name "GPIO22"
+				(name "GPIO11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2216,9 +2249,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 40.64 0)
+				(at -25.4 -22.86 0)
 				(length 2.54)
-				(name "GPIO23"
+				(name "SPI_MISO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2232,11 +2265,12 @@
 						)
 					)
 				)
+				(alternate "SPI_IO1" passive line)
 			)
 			(pin passive line
-				(at 25.4 15.24 180)
+				(at 25.4 -7.62 180)
 				(length 2.54)
-				(name "GPIO7"
+				(name "GPIO15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2252,9 +2286,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 38.1 0)
+				(at -25.4 -25.4 0)
 				(length 2.54)
-				(name "GPIO24"
+				(name "GPIO20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2268,11 +2302,13 @@
 						)
 					)
 				)
+				(alternate "SPI_IO2" passive line)
 			)
 			(pin passive line
-				(at 25.4 17.78 180)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO8"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2280,6 +2316,43 @@
 					)
 				)
 				(number "56"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 -27.94 0)
+				(length 2.54)
+				(name "GPIO21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "57"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "SPI_IO3" passive line)
+			)
+			(pin passive line
+				(at 25.4 -10.16 180)
+				(length 2.54)
+				(name "GPIO16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "58"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2298,42 +2371,6 @@
 						)
 					)
 				)
-				(number "57"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 25.4 27.94 180)
-				(length 2.54)
-				(name "RF_SDA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "58"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 22.86 0)
-				(length 2.54)
-				(name "GPIO25"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
 				(number "59"
 					(effects
 						(font
@@ -2343,9 +2380,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 25.4 180)
+				(at 25.4 -17.78 180)
 				(length 2.54)
-				(name "RF_SCL"
+				(name "GPIO12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2361,9 +2398,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 20.32 0)
+				(at -25.4 -17.78 0)
 				(length 2.54)
-				(name "GPIO26"
+				(name "SPI_SCK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2379,9 +2416,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 22.86 180)
+				(at 25.4 -20.32 180)
 				(length 2.54)
-				(name "GPIO9"
+				(name "GPIO13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2416,9 +2453,9 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 43.18 180)
+				(at 25.4 -22.86 180)
 				(length 2.54)
-				(name "GPIO27"
+				(name "GPIO17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2434,9 +2471,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 17.78 0)
+				(at -25.4 2.54 0)
 				(length 2.54)
-				(name "GPIO28"
+				(name "REF_10M"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2452,9 +2489,9 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -2.54 0)
+				(at 25.4 -25.4 180)
 				(length 2.54)
-				(name "GPIO29"
+				(name "GPIO18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2462,42 +2499,6 @@
 					)
 				)
 				(number "66"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 15.24 0)
-				(length 2.54)
-				(name "GPIO30"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "67"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -25.4 -5.08 0)
-				(length 2.54)
-				(name "GPIO31"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "68"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2516,6 +2517,42 @@
 						)
 					)
 				)
+				(number "67"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 25.4 -27.94 180)
+				(length 2.54)
+				(name "GPIO19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "68"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -25.4 0.0 0)
+				(length 2.54)
+				(name "RF_PPS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "69"
 					(effects
 						(font
@@ -2525,9 +2562,10 @@
 				)
 			)
 			(pin passive line
-				(at -25.4 -7.62 0)
+				(at 0 -48.26 90)
 				(length 2.54)
-				(name "GPIO32"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2535,6 +2573,25 @@
 					)
 				)
 				(number "70"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -48.26 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "71"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2552,7 +2609,7 @@
 						)
 					)
 				)
-				(number "71"
+				(number "72"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2561,17 +2618,17 @@
 				)
 			)
 			(pin passive line
-				(at 0 48.26 270)
+				(at -25.4 -40.64 0)
 				(length 2.54)
 				(hide yes)
-				(name "+3V3"
+				(name "+5V"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "72"
+				(number "73"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2589,25 +2646,6 @@
 						)
 					)
 				)
-				(number "73"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 48.26 270)
-				(length 2.54)
-				(hide yes)
-				(name "+3V3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
 				(number "74"
 					(effects
 						(font
@@ -2617,10 +2655,10 @@
 				)
 			)
 			(pin passive line
-				(at 0 -48.26 90)
+				(at -25.4 -43.18 0)
 				(length 2.54)
 				(hide yes)
-				(name "GND"
+				(name "+5V"
 					(effects
 						(font
 							(size 1.27 1.27)

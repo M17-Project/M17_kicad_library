@@ -18,23 +18,35 @@ parts:
   datasheet: https://www.hirose.com/en/product/series/U.FL/documents?path=%2Fapi%2Fv1%2Fseries%2FU.FL%2Fdocuments%2Fproduct_series_catalog%2Fcontent%3Flang%3DEN
   description: 50Ω U.FL coaxial receptacle, SMD
 
-- part_id: CONN-M2-KEYE-2230-CARD
+- part_id: RRU-RF-CARD-2230
   type: connector
-  symbol: M17_Base_Connectors:M.2_Card_Key_E
-  footprint: Connector_PCBEdge:M.2_2230-xx-E
-  value: M.2 key E
+  symbol: M17_Base_Connectors:RRU_RF_Card
+  footprint: M17_Connectors:RRU_RF_Card_2230
+  value: RRU 2230
   in_bom: false
   datasheet: https://pcisig.com/specifications
-  description: M.2 2230 key E card edge connector (gold fingers on the card). It is a board feature, not a part to buy
+  description: RRU RF card, M.2 2230 Key E, custom pinout, PCB edge contacts
 
-- part_id: CONN-M2-KEYE-2242-CARD
+- part_id: RRU-RF-CARD-2242
   type: connector
-  symbol: M17_Base_Connectors:M.2_Card_Key_E
-  footprint: M17_Connectors:M.2_2242-xx-E
-  value: M.2 key E
+  symbol: M17_Base_Connectors:RRU_RF_Card
+  footprint: M17_Connectors:RRU_RF_Card_2242
+  value: RRU 2242
   in_bom: false
   datasheet: https://pcisig.com/specifications
-  description: M.2 2242 key E card edge connector (gold fingers on the card). It is a board feature, not a part to buy
+  description: RRU RF card, M.2 2242 Key E, custom pinout, PCB edge contacts
+
+- part_id: RRU-RF-SOCKET-2199230-4
+  type: connector
+  symbol: M17_Base_Connectors:RRU_RF_Socket
+  footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
+  value: RRU RF socket
+  manufacturer: TE Connectivity
+  mpn: 2199230-4
+  mouser: 571-2199230-4
+  lcsc: C2977809
+  datasheet: https://www.te.com/en/product-2199230-4.html
+  description: RRU RF socket, M.2 Key E, 4.2 mm, 67 contacts, custom pinout
 
 - part_id: TP-PAD-1MM
   type: test_point

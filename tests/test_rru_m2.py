@@ -1,4 +1,4 @@
-"""The RF cards and the RPU socket share a custom 67-contact Key E pinout."""
+"""The RF cards and the socket share a custom 67-contact Key E pinout."""
 
 import re
 
@@ -98,7 +98,7 @@ def test_rru_mating_geometry():
             x = -9.25 + (n - 1) * 0.25
             assert xy(contacts[n]) == (x, -3.775 if odd else 3.775)
             assert find(contacts[n], "layers")[1] == "F.Cu"
-            # The card rotates 180 degrees in the PCB plane when inserted.
+            # The library footprints use opposite local X axes. Both face up.
             assert xy(pad) == (-x, 2.75 if odd else 2.5)
             assert find(pad, "layers")[1] == ("F.Cu" if odd else "B.Cu")
 
@@ -109,7 +109,8 @@ def test_rru_card_previews_line_up_with_standoff_holes():
         length = name[-4:]
         model = next(m for m in find_all(socket, "model") if m[1].endswith(f"_{length}.step"))
         offset = find(find(model, "offset"), "xyz")
-        assert float(str(find(find(model, "rotate"), "xyz")[3])) == 180
+        rotation = find(find(model, "rotate"), "xyz")
+        assert tuple(float(str(axis)) for axis in rotation[1:]) == (0, 0, 180)
         card = parse((directory / f"{name}.kicad_mod").read_text())
         notch = next(arc for arc in find_all(card, "fp_arc")
                      if str(find(arc, "start")[1]) == "1.75" and str(find(arc, "end")[1]) == "-1.75")

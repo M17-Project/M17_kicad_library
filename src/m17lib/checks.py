@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import sexpr
-from .parts import Part
+from .parts import Part, valid_datasheet
 
 # Silkscreen text for all M17 footprints.
 SILK_TEXT_SIZE = 0.8
@@ -79,8 +79,8 @@ def check_part(part: Part) -> list[Finding]:
     findings = []
     if part.in_bom and not part.datasheet:
         findings.append(_error(item, "No datasheet. Add the URL of the official datasheet from the manufacturer."))
-    elif part.datasheet and not part.datasheet.startswith("https://"):
-        findings.append(_warn(item, f"The datasheet URL does not use https: {part.datasheet}"))
+    elif part.datasheet and not valid_datasheet(part.datasheet):
+        findings.append(_warn(item, f"Invalid datasheet reference: {part.datasheet}"))
     if part.in_bom and not part.fields.get("mouser"):
         findings.append(_warn(item, f"Not at Mouser. Source: {part.fields.get('source', '')}"))
     if part.in_bom and not part.fields.get("lcsc"):

@@ -24,7 +24,7 @@ parts:
   footprint: M17_Connectors:RRU_RF_Card_2230
   value: RRU 2230
   in_bom: false
-  datasheet: https://pcisig.com/specifications
+  datasheet: ${KIPRJMOD}/lib/docs/rru-rf-interface.html
   description: RRU RF card, M.2 2230 Key E, custom pinout, PCB edge contacts
 
 - part_id: RRU-RF-CARD-2242
@@ -33,7 +33,7 @@ parts:
   footprint: M17_Connectors:RRU_RF_Card_2242
   value: RRU 2242
   in_bom: false
-  datasheet: https://pcisig.com/specifications
+  datasheet: ${KIPRJMOD}/lib/docs/rru-rf-interface.html
   description: RRU RF card, M.2 2242 Key E, custom pinout, PCB edge contacts
 
 - part_id: RRU-RF-SOCKET-2199230-4
@@ -45,7 +45,7 @@ parts:
   mpn: 2199230-4
   mouser: 571-2199230-4
   lcsc: C2977809
-  datasheet: https://www.te.com/en/product-2199230-4.html
+  datasheet: ${KIPRJMOD}/lib/docs/rru-rf-interface.html
   description: RRU RF socket, M.2 Key E, 4.2 mm, 67 contacts, custom pinout
 
 - part_id: TP-PAD-1MM

@@ -10,6 +10,18 @@ import yaml
 
 from .alternates import ALT_EMPTY, ALT_FIELD_NAMES, ALT_SEPARATOR, ALTERNATE_KEYS
 
+
+def valid_datasheet(value: str) -> bool:
+    """Accept an official URL or an interface sheet shipped in the lib submodule."""
+    if value.startswith("https://"):
+        return True
+    prefix = "${KIPRJMOD}/lib/docs/"
+    name = value.removeprefix(prefix)
+    if name == value or not re.fullmatch(r"[a-zA-Z0-9_-]+[.]html", name):
+        return False
+    return (Path(__file__).resolve().parents[2] / "docs" / name).is_file()
+
+
 SCHEMA_VERSION = 1
 LIBRARY_NAME = re.compile(r"^M17_[A-Za-z0-9]+$")
 PART_ID = re.compile(r"^[A-Z0-9][A-Z0-9.+_-]*$")
@@ -170,8 +182,8 @@ def _parse_part(raw: dict, library: str, source: str) -> tuple[Part, list[str]]:
     if lcsc and not LCSC.match(lcsc):
         errors.append(f"lcsc '{lcsc}' must match {LCSC.pattern}")
     datasheet = values.get("datasheet", "")
-    if datasheet and not datasheet.startswith("https://"):
-        errors.append("datasheet must be an https:// URL of the official datasheet")
+    if datasheet and not valid_datasheet(datasheet):
+        errors.append("datasheet must be an https:// URL or an existing HTML sheet in ${KIPRJMOD}/lib/docs")
 
     if values.get("type") == "rf_shield":
         for key in ("cover_mpn", "cover_mouser"):

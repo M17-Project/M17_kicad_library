@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "RRU only, custom 5 V pinout. TE 2199230-4 Key E socket, drawing 2199230 rev. B3, sheet 3, https://www.te.com/en/product-2199230-4.html")
+	(descr "RRU only, custom pinout with 5 V. TE 2199230-4 Key E socket, drawing 2199230 rev. B3, sheet 3, https://www.te.com/en/product-2199230-4.html")
 	(tags "RRU M.2 Key E 2199230-4")
 	(property "Reference" "REF**"
 		(at -8.1 -6.5 0)
@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "${KIPRJMOD}/lib/docs/rru-rf-interface.html"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -841,6 +841,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "8669bf52-e1de-446f-92a1-f240cbe2567a")
+		(pinfunction "+3V3_1")
+		(pintype "passive")
 	)
 	(pad "2" smd roundrect
 		(at -9 3.775)
@@ -848,6 +850,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "fc318130-efd1-4230-b36d-032cc3ff4ea0")
+		(pinfunction "+3V3_2")
+		(pintype "passive")
 	)
 	(pad "3" smd roundrect
 		(at -8.75 -3.775)
@@ -855,6 +859,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "2f74879c-fd94-4425-a83c-5b642efc2e39")
+		(pinfunction "GND_3")
+		(pintype "passive")
 	)
 	(pad "4" smd roundrect
 		(at -8.5 3.775)
@@ -862,6 +868,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "4263143b-9169-44d1-bd47-bb53f50bec10")
+		(pinfunction "GND_4")
+		(pintype "passive")
 	)
 	(pad "5" smd roundrect
 		(at -8.25 -3.775)
@@ -869,6 +877,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ba10ac99-9c5b-4288-828b-29bbe147ecae")
+		(pinfunction "ID_SD_5")
+		(pintype "passive")
 	)
 	(pad "6" smd roundrect
 		(at -8 3.775)
@@ -876,6 +886,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "7f8e8642-ce71-4ce0-ae0e-ec4d1798d2f2")
+		(pinfunction "RF_SDA_6")
+		(pintype "passive")
 	)
 	(pad "7" smd roundrect
 		(at -7.75 -3.775)
@@ -883,6 +895,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "6989b828-2672-46a6-9419-642f52a8e6e9")
+		(pinfunction "ID_SC_7")
+		(pintype "passive")
 	)
 	(pad "8" smd roundrect
 		(at -7.5 3.775)
@@ -890,6 +904,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ef179745-7bd1-4ec4-962f-25ee377196fe")
+		(pinfunction "RF_SCL_8")
+		(pintype "passive")
 	)
 	(pad "9" smd roundrect
 		(at -7.25 -3.775)
@@ -897,6 +913,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "66e7de66-a24c-466c-b341-519ec85efd8d")
+		(pinfunction "GND_9")
+		(pintype "passive")
 	)
 	(pad "10" smd roundrect
 		(at -7 3.775)
@@ -904,6 +922,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "995c73ca-7854-4bb2-9cec-fb616372a6a1")
+		(pinfunction "GND_10")
+		(pintype "passive")
 	)
 	(pad "11" smd roundrect
 		(at -6.75 -3.775)
@@ -911,6 +931,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "80bb6614-4fd6-4f4c-a553-68884c1f9e7a")
+		(pinfunction "RF_RESET_11")
+		(pintype "passive")
 	)
 	(pad "12" smd roundrect
 		(at -6.5 3.775)
@@ -918,6 +940,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "0bc869ee-e877-440f-8922-39f835ac946e")
+		(pinfunction "UART_RX_12")
+		(pintype "passive")
 	)
 	(pad "13" smd roundrect
 		(at -6.25 -3.775)
@@ -925,6 +949,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c72e1668-7fc2-4ff0-82fe-254fd9ca3055")
+		(pinfunction "GPIO0_13")
+		(pintype "passive")
 	)
 	(pad "14" smd roundrect
 		(at -6 3.775)
@@ -932,6 +958,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "76c68e00-ac40-422b-9d58-1cc0b242c1df")
+		(pinfunction "UART_TX_14")
+		(pintype "passive")
 	)
 	(pad "15" smd roundrect
 		(at -5.75 -3.775)
@@ -939,6 +967,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "17b182da-ca5d-464f-a7ae-c3b07009a967")
+		(pinfunction "GND_15")
+		(pintype "passive")
 	)
 	(pad "16" smd roundrect
 		(at -5.5 3.775)
@@ -946,6 +976,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "cebb8b53-3d18-48ca-8348-da76f9334e19")
+		(pinfunction "GND_16")
+		(pintype "passive")
 	)
 	(pad "17" smd roundrect
 		(at -5.25 -3.775)
@@ -953,6 +985,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "4e411555-7b85-41e3-9dfe-39d5b0ba187d")
+		(pinfunction "RF_TX_EN_17")
+		(pintype "passive")
 	)
 	(pad "18" smd roundrect
 		(at -5 3.775)
@@ -960,6 +994,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "21a43b04-d0d3-4499-a5ac-b6915f4d7c47")
+		(pinfunction "GPIO1_18")
+		(pintype "passive")
 	)
 	(pad "19" smd roundrect
 		(at -4.75 -3.775)
@@ -967,6 +1003,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "83707839-9c92-46e6-bdce-e2263b487174")
+		(pinfunction "RF_RX_EN_19")
+		(pintype "passive")
 	)
 	(pad "20" smd roundrect
 		(at -4.5 3.775)
@@ -974,6 +1012,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "1568a532-627a-4994-94da-3b882bc99952")
+		(pinfunction "GPIO2_20")
+		(pintype "passive")
 	)
 	(pad "21" smd roundrect
 		(at -4.25 -3.775)
@@ -981,6 +1021,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "84a09dd6-3271-48ab-ba19-6ee6cb5cf6bd")
+		(pinfunction "GND_21")
+		(pintype "passive")
 	)
 	(pad "22" smd roundrect
 		(at -4 3.775)
@@ -988,6 +1030,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "853977ec-4908-4130-ba18-95c99d0f6aab")
+		(pinfunction "GND_22")
+		(pintype "passive")
 	)
 	(pad "23" smd roundrect
 		(at -3.75 -3.775)
@@ -995,6 +1039,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5b16dda9-53d9-4922-9956-3301eb53ec8a")
+		(pinfunction "GPIO3_23")
+		(pintype "passive")
 	)
 	(pad "32" smd roundrect
 		(at -1.5 3.775)
@@ -1002,6 +1048,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "54ed951c-b83a-4437-bed0-b513ece52a79")
+		(pinfunction "GND_32")
+		(pintype "passive")
 	)
 	(pad "33" smd roundrect
 		(at -1.25 -3.775)
@@ -1009,6 +1057,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "d062b896-5f77-424a-9b0e-601056cf1001")
+		(pinfunction "GND_33")
+		(pintype "passive")
 	)
 	(pad "34" smd roundrect
 		(at -1 3.775)
@@ -1016,6 +1066,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "6521d2fa-2b8e-4a3e-8b0f-09828eddcaa0")
+		(pinfunction "GPIO4_34")
+		(pintype "passive")
 	)
 	(pad "35" smd roundrect
 		(at -0.75 -3.775)
@@ -1023,6 +1075,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "dd6ee1b4-0c50-4a1a-b66f-bc86337e4808")
+		(pinfunction "GPIO5_35")
+		(pintype "passive")
 	)
 	(pad "36" smd roundrect
 		(at -0.5 3.775)
@@ -1030,6 +1084,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "8969c74b-e667-4de2-85f1-d9d7b9037a8c")
+		(pinfunction "GND_36")
+		(pintype "passive")
 	)
 	(pad "37" smd roundrect
 		(at -0.25 -3.775)
@@ -1037,6 +1093,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "16f63cd9-c33f-4202-a139-47ca33b71819")
+		(pinfunction "GPIO6_37")
+		(pintype "passive")
 	)
 	(pad "38" smd roundrect
 		(at 0 3.775)
@@ -1044,6 +1102,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f9981da5-bbb0-4cd7-b5e3-5935277a5e62")
+		(pinfunction "I2S_BCLK_38")
+		(pintype "passive")
 	)
 	(pad "39" smd roundrect
 		(at 0.25 -3.775)
@@ -1051,6 +1111,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "10ea3014-934f-4173-b3c3-b409e658d537")
+		(pinfunction "GND_39")
+		(pintype "passive")
 	)
 	(pad "40" smd roundrect
 		(at 0.5 3.775)
@@ -1058,6 +1120,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5a80cedc-5528-44b6-9b71-73323cb0da47")
+		(pinfunction "GND_40")
+		(pintype "passive")
 	)
 	(pad "41" smd roundrect
 		(at 0.75 -3.775)
@@ -1065,6 +1129,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9f3881de-ff2f-4285-97b9-8a3ca4cc2bfa")
+		(pinfunction "GPIO7_41")
+		(pintype "passive")
 	)
 	(pad "42" smd roundrect
 		(at 1 3.775)
@@ -1072,6 +1138,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b6c44cdd-22f8-41ab-8985-fa189898b6f7")
+		(pinfunction "I2S_RX_42")
+		(pintype "passive")
 	)
 	(pad "43" smd roundrect
 		(at 1.25 -3.775)
@@ -1079,6 +1147,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ca76c776-44bc-497b-a499-22d0aca11dbd")
+		(pinfunction "GPIO8_43")
+		(pintype "passive")
 	)
 	(pad "44" smd roundrect
 		(at 1.5 3.775)
@@ -1086,6 +1156,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "bc9d21c6-484b-4630-9b09-487a82efdad3")
+		(pinfunction "I2S_TX_44")
+		(pintype "passive")
 	)
 	(pad "45" smd roundrect
 		(at 1.75 -3.775)
@@ -1093,6 +1165,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "37b9a81a-0a38-4083-9319-69341bc56a9c")
+		(pinfunction "GND_45")
+		(pintype "passive")
 	)
 	(pad "46" smd roundrect
 		(at 2 3.775)
@@ -1100,6 +1174,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "52352318-3f55-40c0-959c-95fb09d26fcf")
+		(pinfunction "I2S_WS_46")
+		(pintype "passive")
 	)
 	(pad "47" smd roundrect
 		(at 2.25 -3.775)
@@ -1107,6 +1183,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a6b9d0b3-187c-4584-9d45-3dc84a430380")
+		(pinfunction "GPIO14_47")
+		(pintype "passive")
 	)
 	(pad "48" smd roundrect
 		(at 2.5 3.775)
@@ -1114,6 +1192,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a368bff9-3c88-41df-8040-c4f3088ee15e")
+		(pinfunction "GND_48")
+		(pintype "passive")
 	)
 	(pad "49" smd roundrect
 		(at 2.75 -3.775)
@@ -1121,6 +1201,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "3bb101d6-d085-4644-ad32-88df4dfeebda")
+		(pinfunction "GPIO9_49")
+		(pintype "passive")
 	)
 	(pad "50" smd roundrect
 		(at 3 3.775)
@@ -1128,6 +1210,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "75f7c52f-72eb-4b73-8cdd-decd1507ec5e")
+		(pinfunction "GPIO10_50")
+		(pintype "passive")
 	)
 	(pad "51" smd roundrect
 		(at 3.25 -3.775)
@@ -1135,6 +1219,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "06b696d5-6143-4fbc-aa77-343f14fb0c7e")
+		(pinfunction "SPI_MOSI_51")
+		(pintype "passive")
 	)
 	(pad "52" smd roundrect
 		(at 3.5 3.775)
@@ -1142,6 +1228,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e0ac2b95-1f2d-44c2-830d-6e24a4ec2155")
+		(pinfunction "GPIO11_52")
+		(pintype "passive")
 	)
 	(pad "53" smd roundrect
 		(at 3.75 -3.775)
@@ -1149,6 +1237,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "578e2c64-a738-4a4a-8414-d5d23299e324")
+		(pinfunction "SPI_MISO_53")
+		(pintype "passive")
 	)
 	(pad "54" smd roundrect
 		(at 4 3.775)
@@ -1156,6 +1246,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5fb1ade0-3b75-4daa-95a7-cfc4343bd420")
+		(pinfunction "GPIO15_54")
+		(pintype "passive")
 	)
 	(pad "55" smd roundrect
 		(at 4.25 -3.775)
@@ -1163,6 +1255,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "eb8a5d8b-a9dc-4370-bd9c-70e4c627d898")
+		(pinfunction "GPIO20_55")
+		(pintype "passive")
 	)
 	(pad "56" smd roundrect
 		(at 4.5 3.775)
@@ -1170,6 +1264,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9458d6ba-a2a5-4af3-b61e-2ab401d854de")
+		(pinfunction "GND_56")
+		(pintype "passive")
 	)
 	(pad "57" smd roundrect
 		(at 4.75 -3.775)
@@ -1177,6 +1273,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c233a0ca-810d-4e38-a894-03e0b06d82b7")
+		(pinfunction "GPIO21_57")
+		(pintype "passive")
 	)
 	(pad "58" smd roundrect
 		(at 5 3.775)
@@ -1184,6 +1282,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "48ce3f8a-cacc-409e-a4f9-b952d9055ccb")
+		(pinfunction "GPIO16_58")
+		(pintype "passive")
 	)
 	(pad "59" smd roundrect
 		(at 5.25 -3.775)
@@ -1191,6 +1291,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "524db9c6-4039-47ff-a140-71147e75d610")
+		(pinfunction "GND_59")
+		(pintype "passive")
 	)
 	(pad "60" smd roundrect
 		(at 5.5 3.775)
@@ -1198,6 +1300,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "0d836cd2-a98a-4d2c-9b2d-c57776bca1a4")
+		(pinfunction "GPIO12_60")
+		(pintype "passive")
 	)
 	(pad "61" smd roundrect
 		(at 5.75 -3.775)
@@ -1205,6 +1309,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "b5765e90-4fe5-4f93-ab4e-425f23a2a728")
+		(pinfunction "SPI_SCK_61")
+		(pintype "passive")
 	)
 	(pad "62" smd roundrect
 		(at 6 3.775)
@@ -1212,6 +1318,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5e58d6ff-c6e9-4d61-afa7-a81a678bae24")
+		(pinfunction "GPIO13_62")
+		(pintype "passive")
 	)
 	(pad "63" smd roundrect
 		(at 6.25 -3.775)
@@ -1219,6 +1327,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e396dd40-ae59-4a50-bf55-e0280a744075")
+		(pinfunction "GND_63")
+		(pintype "passive")
 	)
 	(pad "64" smd roundrect
 		(at 6.5 3.775)
@@ -1226,6 +1336,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "378d50fd-b89a-4177-9f22-d815561fffe1")
+		(pinfunction "GPIO17_64")
+		(pintype "passive")
 	)
 	(pad "65" smd roundrect
 		(at 6.75 -3.775)
@@ -1233,6 +1345,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "fe702f95-afbe-4045-b8fd-570bad0463f5")
+		(pinfunction "REF_10M_65")
+		(pintype "passive")
 	)
 	(pad "66" smd roundrect
 		(at 7 3.775)
@@ -1240,6 +1354,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "233c22c2-c675-4867-8956-76f107a25be2")
+		(pinfunction "GPIO18_66")
+		(pintype "passive")
 	)
 	(pad "67" smd roundrect
 		(at 7.25 -3.775)
@@ -1247,6 +1363,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f80ec26a-a8a0-42e4-ba5d-24a8f4d1fccb")
+		(pinfunction "GND_67")
+		(pintype "passive")
 	)
 	(pad "68" smd roundrect
 		(at 7.5 3.775)
@@ -1254,6 +1372,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f7221516-b692-48e1-99e5-9bafdfbc7587")
+		(pinfunction "GPIO19_68")
+		(pintype "passive")
 	)
 	(pad "69" smd roundrect
 		(at 7.75 -3.775)
@@ -1261,6 +1381,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "fa3dbd2f-5970-4b8c-ad5e-6d48cd9201d6")
+		(pinfunction "RF_PPS_69")
+		(pintype "passive")
 	)
 	(pad "70" smd roundrect
 		(at 8 3.775)
@@ -1268,6 +1390,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "f2fec50e-7ac0-406b-a0d2-47427998e8cc")
+		(pinfunction "GND_70")
+		(pintype "passive")
 	)
 	(pad "71" smd roundrect
 		(at 8.25 -3.775)
@@ -1275,6 +1399,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "24155a83-bfb4-417f-8afd-635af47ff093")
+		(pinfunction "GND_71")
+		(pintype "passive")
 	)
 	(pad "72" smd roundrect
 		(at 8.5 3.775)
@@ -1282,6 +1408,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "3752ce51-b801-4242-8da1-d5d0e6eb31ab")
+		(pinfunction "+5V_72")
+		(pintype "passive")
 	)
 	(pad "73" smd roundrect
 		(at 8.75 -3.775)
@@ -1289,6 +1417,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "6bd20ed5-34c9-413b-82b1-053298b4d76a")
+		(pinfunction "+5V_73")
+		(pintype "passive")
 	)
 	(pad "74" smd roundrect
 		(at 9 3.775)
@@ -1296,6 +1426,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "2eb44670-7c96-467c-a676-474675861c2d")
+		(pinfunction "+5V_74")
+		(pintype "passive")
 	)
 	(pad "75" smd roundrect
 		(at 9.25 -3.775)
@@ -1303,6 +1435,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ee6ba3a9-3876-4de8-bf63-c9dc47202136")
+		(pinfunction "+5V_75")
+		(pintype "passive")
 	)
 	(pad "MP" smd rect
 		(at -10.35 -3)

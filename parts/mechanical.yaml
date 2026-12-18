@@ -36,6 +36,15 @@ parts:
   datasheet: ${KIPRJMOD}/lib/docs/rru-rf-interface.html
   description: RRU RF card, M.2 2242 Key E, custom pinout, PCB edge contacts
 
+- part_id: RRU-RF-CARD-2260
+  type: connector
+  symbol: M17_Base_Connectors:RRU_RF_Card
+  footprint: M17_Connectors:RRU_RF_Card_2260
+  value: RRU 2260
+  in_bom: false
+  datasheet: ${KIPRJMOD}/lib/docs/rru-rf-interface.html
+  description: RRU RF card, M.2 2260 Key E, custom pinout, PCB edge contacts
+
 - part_id: RRU-RF-SOCKET-2199230-4
   type: connector
   symbol: M17_Base_Connectors:RRU_RF_Socket

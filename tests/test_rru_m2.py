@@ -7,7 +7,7 @@ from m17lib.parts import valid_datasheet
 from m17lib.sexpr import find, find_all, parse
 
 CONTACTS = set(range(1, 76)) - set(range(24, 32))
-CARDS = ("RRU_RF_Card_2230", "RRU_RF_Card_2242")
+CARDS = ("RRU_RF_Card_2230", "RRU_RF_Card_2242", "RRU_RF_Card_2260")
 SOCKET = "RRU_RF_Socket_TE_2199230-4"
 
 
@@ -72,7 +72,7 @@ def test_rru_pinout():
     assert {int(r[0]): r[3] for r in rows if r[3] != "—"} == alternates
     generated = parse((ROOT / "symbols/M17_Mechanical.kicad_sym").read_text())
     parts = [s for s in find_all(generated, "symbol") if s[1].startswith("RRU-RF-")]
-    assert len(parts) == 3
+    assert len(parts) == len(CARDS) + 1
     for part in parts:
         assert {f[1]: f[2] for f in find_all(part, "property")}["Datasheet"] == sheet
 
@@ -83,12 +83,12 @@ def test_rru_mating_geometry():
     holes = {xy(p): float(str(find(p, "drill")[1])) for p in socket if not p[1]}
     assert holes == {
         (-10, 1.5): 1.1, (10, 1.5): 1.6,
-        (0, 29.75): 2.2, (0, 41.75): 2.2,
+        (0, 29.75): 2.2, (0, 41.75): 2.2, (0, 59.75): 2.2,
     }
     assert all(str(p[2]) == "np_thru_hole" for p in socket if not p[1])
     assert sorted(xy(p) for p in socket if p[1] == "MP") == [(-10.35, -3), (10.35, -3)]
     contacts = {int(p[1]): p for p in socket if p[1].isdigit()}
-    assert set(contacts) == CONTACTS and len(socket) == 73
+    assert set(contacts) == CONTACTS and len(socket) == 74
     for card in CARDS:
         fingers = pads(card)
         assert len(fingers) == 67 and {int(p[1]) for p in fingers} == CONTACTS
@@ -115,4 +115,5 @@ def test_rru_card_previews_line_up_with_standoff_holes():
         notch = next(arc for arc in find_all(card, "fp_arc")
                      if str(find(arc, "start")[1]) == "1.75" and str(find(arc, "end")[1]) == "-1.75")
         y = -float(str(offset[2])) - float(str(find(notch, "start")[2]))
+        assert y == int(length[-2:]) - 0.25
         assert (float(str(offset[1])), y) in {xy(p) for p in pads(SOCKET) if not p[1]}

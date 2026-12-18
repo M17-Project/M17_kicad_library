@@ -172,32 +172,34 @@ Choose one symbol from `M17_Mechanical` for each board.
 |---|---|---|
 | `RRU-RF-CARD-2230` | 22 × 30 × 0.8 mm RF card | `RRU_RF_Card_2230` |
 | `RRU-RF-CARD-2242` | 22 × 42 × 0.8 mm RF card | `RRU_RF_Card_2242` |
+| `RRU-RF-CARD-2260` | 22 × 60 × 0.8 mm RF card | `RRU_RF_Card_2260` |
 | `RRU-RF-SOCKET-2199230-4` | Controller or test fixture | `RRU_RF_Socket_TE_2199230-4` |
 
 Insert the card with the components and shield facing up.
 The card footprint includes the outline, mounting cutout and contacts.
 KiCad draws the PCB, so leave the bare card STEP model hidden on the card.
-On the socket, show one of the two hidden card models to check the available
+On the socket, show one of the three hidden card models to check the available
 space. Allow for components and the shield separately. The STEP models show
 nominal dimensions. Use the [TE drawing](https://datasheet.lcsc.com/datasheet/pdf/87d9fca5272edbdb09f40bfd84104271.pdf?productCode=C2977809)
 for mechanical tolerances. The socket uses the two locating holes from
 drawing 2199230, revision B3, sheet 3 (1.1 and 1.6 mm). Both solder tabs
-share pad MP. The socket footprint includes two 2.2 mm non-plated holes for
+share pad MP. The socket footprint includes three 2.2 mm non-plated holes for
 one movable M2 standoff. Fit it at the marking for the installed card.
-Leave the other hole empty. Keep both positions clear on both sides of
+Leave the other two holes empty. Keep all three positions clear on both sides of
 the carrier for the standoff and screw head.
 
 | Card | Hole centre from footprint origin (mm) | From locating pin row (mm) |
 |---|---|---|
 | 2230 | X 0, Y 29.75 | 28.25 |
 | 2242 | X 0, Y 41.75 | 40.25 |
+| 2260 | X 0, Y 59.75 | 58.25 |
 
 ### Pin assignment
 
 Open the [RRU RF interface sheet](docs/rru-rf-interface.html) for the pin table,
 card and socket views, current budgets and wiring examples. With the library
 checked out as `lib` in the board project, press D over the symbol in KiCad
-to open the same local file. All three symbols use the same sheet.
+to open the same local file. All four symbols use the same sheet.
 
 The key occupies positions 24 through 31. Odd contacts are on top of the
 card. RX and TX names refer to the controller. Leave unused signal pins open.

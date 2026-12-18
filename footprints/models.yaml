@@ -59,6 +59,13 @@ models:
     source: https://pcisig.com/specifications
     design: models/RRU_M2_2242.sc
     note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_Connectors:RRU_RF_Card_2260
+    file: RRU_M2_2260.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2260.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions
   - footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
     file: RRU_M2_TE_2199230-4.step
     owner: M17 Project
@@ -79,4 +86,11 @@ models:
     license: MIT
     source: https://pcisig.com/specifications
     design: models/RRU_M2_2242.sc
+    note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_Connectors:RRU_RF_Socket_TE_2199230-4
+    file: RRU_M2_2260.step
+    owner: M17 Project
+    license: MIT
+    source: https://pcisig.com/specifications
+    design: models/RRU_M2_2260.sc
     note: SolidCraft bare board preview from the M17 card outline and contact dimensions

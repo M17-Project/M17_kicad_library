@@ -13,7 +13,7 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 </style></head>
 <body><header><small>M17 PROJECT • RRU V2 • RF INTERFACE</small>
 <h1>RF card and socket</h1>
-<p>67 contacts · 21 grounds · 22 GPIOs including shared functions · Key E · 2230 and 2242 cards</p>
+<p>67 contacts · 21 grounds · 22 GPIOs including shared functions · Key E · 2230, 2242 and 2260 cards</p>
 <aside><b>RRU RF modules only.</b> The connector uses the M.2 Key E form factor with a custom electrical pinout. Standard M.2 devices are incompatible.</aside>
 <nav><a href="#map">Contact map</a><a href="#power">Power budget</a><a href="#wiring">Board design</a><a href="#bus">Bus modes</a><a href="#pins">Pin table</a></nav></header>
 <section id="map"><h2>Contact map</h2>
@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 <p>Use 3.3 V logic as the design target. Check thresholds and absolute ratings on both sides. Fit level translators if needed. Avoid driving an unpowered card. Keep TX disabled and GPIOs in a safe state until the controller reads the card ID and selects a compatible configuration.</p>
 <p>Route the clocks over continuous reference planes. Place any series damping at the driver. Put return vias close to transitions. Connect all power contacts with short paths of similar resistance.</p></article>
 <article><h3>RF module • edge fingers</h3>
-<p>Use RRU-RF-CARD-2230 or RRU-RF-CARD-2242 on a 0.8 mm PCB. Connect the ID EEPROM to pins 5 and 7. Check the combined pull-up resistance on the shared bus. Keep peripherals on pins 6 and 8. Document the supply requirements, pin directions, startup levels, clock source and active polarities.</p>
+<p>Use RRU-RF-CARD-2230, RRU-RF-CARD-2242 or RRU-RF-CARD-2260 on a 0.8 mm PCB. Connect the ID EEPROM to pins 5 and 7. Check the combined pull-up resistance on the shared bus. Keep peripherals on pins 6 and 8. Document the supply requirements, pin directions, startup levels, clock source and active polarities.</p>
 <p>Leave unused signal pins open. Keep the PA off during startup. The SX1255 example uses GPIO1 and GPIO2 for the two attenuator latches, GPIO9 for chip select and GPIO12 and GPIO13 for the PLL. Pin 11 resets the SX1255. The card controls TX and RX through SPI. Pins 17 and 19 remain open on this card.</p></article></div></section>
 <section id="bus"><h2>Bus modes</h2><div class="grid">
 <article><h3>SPI and Quad SPI</h3>

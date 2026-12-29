@@ -94,3 +94,10 @@ models:
     source: https://pcisig.com/specifications
     design: models/RRU_M2_2260.sc
     note: SolidCraft bare board preview from the M17 card outline and contact dimensions
+  - footprint: M17_ICs:DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.6x1.1mm
+    file: DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.6x1.1mm.step
+    owner: M17 Project
+    license: MIT
+    source: https://www.guerrilla-rf.com/includes/prodFiles/2042/GRF2042DS.pdf
+    design: models/DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.6x1.1mm.sc
+    note: Drawn in SolidCraft from the package drawing in the Guerrilla RF datasheet

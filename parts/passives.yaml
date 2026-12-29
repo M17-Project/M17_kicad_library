@@ -134,6 +134,21 @@ parts:
   datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
   description: 0402 thick film resistor, 62.5mW, ±100ppm/℃, -55℃~+155℃
 
+- part_id: RES-18R-0402
+  type: resistor
+  symbol: Device:R
+  footprint: Resistor_SMD:R_0402_1005Metric
+  value: 18R
+  tolerance: ±1%
+  voltage: 50V
+  technology: Thick Film
+  lcsc: C25084
+  mouser: 303-0402WGF180JTCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  mpn: 0402WGF180JTCE
+  datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
+  description: 0402 thick film resistor, 62.5mW, ±100ppm/℃, -55℃~+155℃
+
 - part_id: RES-120R-0402
   type: resistor
   symbol: Device:R
@@ -161,6 +176,21 @@ parts:
   mouser: 303-0402WGF1500TCE
   manufacturer: UNI-ROYAL(Uniroyal Elec)
   mpn: 0402WGF1500TCE
+  datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
+  description: 0402 thick film resistor, 62.5mW, ±100ppm/℃, -55℃~+155℃
+
+- part_id: RES-300R-0402
+  type: resistor
+  symbol: Device:R
+  footprint: Resistor_SMD:R_0402_1005Metric
+  value: 300R
+  tolerance: ±1%
+  voltage: 50V
+  technology: Thick Film
+  lcsc: C25102
+  mouser: 303-0402WGF3000TCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  mpn: 0402WGF3000TCE
   datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
   description: 0402 thick film resistor, 62.5mW, ±100ppm/℃, -55℃~+155℃
 
@@ -813,6 +843,23 @@ parts:
   datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GJM1555C1H4R7BB01-01A-EN_PDF_CERAMICCAPACITORSMD
   package: 258
   description: 0402 high-Q RF C0G capacitor, 4.7pF, 50V, ±0.1pF
+
+- part_id: CAP-RF-5P1-50V-0402-GJM
+  type: capacitor
+  symbol: Device:C
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  value: 5.1pF
+  tolerance: ±0.1pF
+  voltage: 50V
+  technology: MLCC
+  dielectric: C0G
+  lcsc: C237535
+  mouser: 81-GJM1555C1H5R1BB1D
+  manufacturer: Murata Electronics
+  mpn: GJM1555C1H5R1BB01D
+  datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GJM1555C1H5R1BB01-01A-EN_PDF_CERAMICCAPACITORSMD
+  package: 258
+  description: 0402 high-Q RF C0G capacitor, 5.1pF, 50V, ±0.1pF
 
 - part_id: CAP-RF-5P6-50V-0402-GJM
   type: capacitor

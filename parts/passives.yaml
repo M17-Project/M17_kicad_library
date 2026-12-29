@@ -98,11 +98,18 @@ parts:
   voltage: 50V
   power: 0.0625W
   technology: Thick Film
-  mouser: 603-RC0402FR-1049R9L
-  manufacturer: YAGEO
-  mpn: RC0402FR-1049R9L
-  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  lcsc: C25120
+  mouser: 303-0402WGF499JTCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  mpn: 0402WGF499JTCE
+  datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
   description: 0402 thick film resistor, 49.9Ω ±1%, 62.5mW, ±100ppm/K
+  # Drop-in alternate: 0402, 49.9 ohm, 1%, 1/16 W thick film (YAGEO RC series).
+  alternates:
+    - manufacturer: YAGEO
+      mpn: RC0402FR-1049R9L
+      mouser: 603-RC0402FR-1049R9L
+      lcsc: C7273419
 
 - part_id: RES-2K-0402
   type: resistor
@@ -558,12 +565,18 @@ parts:
   voltage: 50V
   technology: MLCC
   dielectric: C0G
-  lcsc: C2254544
-  mouser: 81-GCM21B5C1H223JA6K
+  lcsc: C77069
+  mouser: 81-GRM215C1H223JA01L
   manufacturer: Murata Electronics
-  mpn: GCM21B5C1H223JA16K
-  datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GCM21B5C1H223JA16-01A-EN_PDF_CERAMICCAPACITORSMD
+  mpn: GRM21B5C1H223JA01L
+  datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21B5C1H223JA01-01A-EN_PDF_CERAMICCAPACITORSMD
   description: 0805 MLCC capacitor, 22nF, 50V, C0G, ±5%, ROHS
+  # Drop-in alternate: the AEC-Q200 version, also 0805, 22 nF, 5%, 50 V, C0G.
+  alternates:
+    - manufacturer: Murata Electronics
+      mpn: GCM21B5C1H223JA16K
+      mouser: 81-GCM21B5C1H223JA6K
+      lcsc: C2254544
 
 - part_id: CAP-470N-25V-1206-C0G
   type: capacitor
@@ -870,6 +883,7 @@ parts:
   voltage: 50V
   technology: MLCC
   dielectric: C0G
+  lcsc: C161329
   mouser: 81-GJM1555C1H5R6BB1D
   manufacturer: Murata Electronics
   mpn: GJM1555C1H5R6BB01D
@@ -886,6 +900,7 @@ parts:
   voltage: 50V
   technology: MLCC
   dielectric: C0G
+  lcsc: C782046
   mouser: 81-GJM1555C1H100FB01
   manufacturer: Murata Electronics
   mpn: GJM1555C1H100FB01D

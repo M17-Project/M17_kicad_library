@@ -95,6 +95,26 @@ parts:
   datasheet: https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/AT24C32D-2-Kbit-I2C-Serial-EEPROM-Industrial-Grade-DS20006047.pdf
   description: 32 Kbit I2C EEPROM for board ID (HAT format). SOT-23-5 package has address 0x50
 
+- part_id: EEPROM-AT24C32E-STUM-T
+  type: eeprom
+  symbol: Memory_EEPROM:AT24CS32-STUM
+  footprint: Package_TO_SOT_SMD:SOT-23-5
+  value: AT24C32E
+  memory_size: 32Kbit
+  interface: I2C
+  supply_voltage: 1.7V-3.6V
+  clock_frequency: 1MHz
+  write_cycle_time: 5ms
+  write_endurance: 1000000_cycles
+  data_retention: 100_years
+  package: SOT-23-5
+  lcsc: C616256
+  mouser: 556-AT24C32ESTUMT
+  manufacturer: Microchip Technology
+  mpn: AT24C32E-STUM-T
+  datasheet: https://www.mouser.com/datasheet/3/282/1/AT24C32E_I2C_Compatible__Two_Wire__Serial_EEPROM_32_Kbit__4_096x8__20006109B.pdf
+  description: 32 Kbit I2C EEPROM for board ID (HAT format), supply 3.6 V maximum. SOT-23-5 package has address 0x50
+
 - part_id: TCXO-TG2016SMN-32M
   type: tcxo
   symbol: M17_Base_RF:TG2016SMN

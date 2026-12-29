@@ -12,6 +12,7 @@ parts:
   frequency_max: 6GHz
   mating_cycles: 30
   package: SMD_vertical
+  lcsc: C128668
   mouser: 798-UFLRSMT160
   manufacturer: Hirose Electric
   mpn: U.FL-R-SMT-1(60)

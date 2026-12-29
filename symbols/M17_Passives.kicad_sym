@@ -2519,7 +2519,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GCM21B5C1H223JA16-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21B5C1H223JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2552,7 +2552,7 @@
 				)
 			)
 		)
-		(property "MPN" "GCM21B5C1H223JA16K"
+		(property "MPN" "GRM21B5C1H223JA01L"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2563,7 +2563,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GCM21B5C1H223JA6K"
+		(property "Mouser" "81-GRM215C1H223JA01L"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2574,7 +2574,51 @@
 				)
 			)
 		)
-		(property "LCSC" "C2254544"
+		(property "LCSC" "C77069"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt Manufacturer" "Murata Electronics"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt MPN" "GCM21B5C1H223JA16K"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt Mouser" "81-GCM21B5C1H223JA6K"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt LCSC" "C2254544"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2640,7 +2684,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "22nF GCM21B5C1H223JA16K"
+		(property "ki_keywords" "22nF GRM21B5C1H223JA01L"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4925,6 +4969,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C782046"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Type" "capacitor"
 			(at 0 0 0)
 			(show_name no)
@@ -7005,6 +7060,17 @@
 			)
 		)
 		(property "Mouser" "81-GJM1555C1H5R6BB1D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C161329"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14036,7 +14102,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14058,7 +14124,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14069,7 +14135,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-1049R9L"
+		(property "MPN" "0402WGF499JTCE"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14080,7 +14146,62 @@
 				)
 			)
 		)
-		(property "Mouser" "603-RC0402FR-1049R9L"
+		(property "Mouser" "303-0402WGF499JTCE"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25120"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt MPN" "RC0402FR-1049R9L"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt Mouser" "603-RC0402FR-1049R9L"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alt LCSC" "C7273419"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14146,7 +14267,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "49R9 RC0402FR-1049R9L"
+		(property "ki_keywords" "49R9 0402WGF499JTCE"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

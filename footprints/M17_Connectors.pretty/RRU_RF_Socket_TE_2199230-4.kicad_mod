@@ -1224,7 +1224,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "9f3881de-ff2f-4285-97b9-8a3ca4cc2bfa")
-		(pinfunction "GPIO7_41")
+		(pinfunction "USB_D+_41")
 		(pintype "passive")
 	)
 	(pad "42" smd roundrect
@@ -1242,7 +1242,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "ca76c776-44bc-497b-a499-22d0aca11dbd")
-		(pinfunction "GPIO8_43")
+		(pinfunction "USB_D-_43")
 		(pintype "passive")
 	)
 	(pad "44" smd roundrect

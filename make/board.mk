@@ -69,7 +69,7 @@ $(OUT)/bom/$(BOARD)_bom_mouser.csv: $(SCH)
 pos: $(OUT)/fab/$(BOARD)_pos.csv
 $(OUT)/fab/$(BOARD)_pos.csv: $(PCB)
 	@mkdir -p $(@D)
-	kicad-cli pcb export pos --side both --format csv --units mm -o $@ $<
+	kicad-cli pcb export pos --side both --format csv --units mm --exclude-dnp -o $@ $<
 	sed -e '1 s/Ref/Designator/' -e '1 s/PosX/Mid X/' -e '1 s/PosY/Mid Y/' \
 		-e '1 s/Rot/Rotation/' -e '1 s/Side/Layer/' $@ > $(OUT)/fab/$(BOARD)_pos_jlcpcb.csv
 

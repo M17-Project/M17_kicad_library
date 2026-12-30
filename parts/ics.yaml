@@ -75,6 +75,73 @@ parts:
       mouser: 863-NCP163ASN330T1G
       lcsc: C603656
 
+- part_id: LDO-TPS7A9401DSCR
+  type: ldo
+  symbol: M17_Base_ICs:TPS7A94
+  footprint: Package_SON:Texas_DSC0010J
+  value: TPS7A9401
+  output_voltage: 0.8V-5.2V adjustable (150uA x R_NR/SS)
+  output_current: 1A
+  input_voltage: 1.7V-5.7V
+  dropout: 240mV_max@1A
+  noise: 0.46uVrms_typ (10Hz-100kHz)
+  psrr: 78dB@100kHz, 50dB@1MHz
+  current_limit: 100%/80%/60% set by the FB_PG resistors
+  enable: precision EN_UV
+  thermal_resistance: 46.1C_per_W_RthetaJA
+  package: WSON-10_DSC_3x3mm
+  lcsc: C5220127
+  mouser: 595-TPS7A9401DSCR
+  manufacturer: Texas Instruments
+  mpn: TPS7A9401DSCR
+  datasheet: https://www.ti.com/lit/ds/symlink/tps7a94.pdf
+  description: Ultra low noise 1A LDO, high PSRR, adjustable output, programmable current limit, WSON-10 3x3mm
+  # Alternate with the same pinout and the same 150 uA NR/SS reference: TPS7A9601 (2 A).
+  # Its FB_PG current limit steps scale from 2 A, so check the FB_PG resistors.
+  alternates:
+    - manufacturer: Texas Instruments
+      mpn: TPS7A9601DSCR
+      mouser: 595-TPS7A9601DSCR
+      lcsc: C22015929
+
+- part_id: IOEXP-TCA9555PWR
+  type: io_expander
+  symbol: Interface_Expansion:TCA9555PWR
+  footprint: Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm
+  value: TCA9555
+  supply_voltage: 1.65V-5.5V
+  io: 16, inputs with 100k pull-up after reset
+  interface: I2C 400kHz, address 0x20-0x27
+  package: TSSOP-24
+  lcsc: C465732
+  mouser: 595-TCA9555PWR
+  manufacturer: Texas Instruments
+  mpn: TCA9555PWR
+  datasheet: https://www.ti.com/lit/ds/symlink/tca9555.pdf
+  description: 16-bit I2C I/O expander with interrupt output, 1.65V-5.5V, TSSOP-24
+  # Drop-in alternate: same pinout and registers.
+  alternates:
+    - manufacturer: NXP
+      mpn: PCA9555PW
+      mouser: 771-PCA9555PW-T
+
+- part_id: PMON-INA219AIDR
+  type: current_monitor
+  symbol: Sensor_Energy:INA219AxD
+  footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+  value: INA219A
+  bus_voltage: 0V-26V
+  shunt_range: ±40mV to ±320mV (PGA)
+  adc: 12-bit
+  interface: I2C, address 0x40-0x4F
+  package: SOIC-8
+  lcsc: C138706
+  mouser: 595-INA219AIDR
+  manufacturer: Texas Instruments
+  mpn: INA219AIDR
+  datasheet: https://www.ti.com/lit/ds/symlink/ina219.pdf
+  description: High side current and power monitor, 26V, 12-bit, I2C, SOIC-8
+
 - part_id: EEPROM-AT24C32D-STUM-T
   type: eeprom
   symbol: Memory_EEPROM:AT24CS32-STUM

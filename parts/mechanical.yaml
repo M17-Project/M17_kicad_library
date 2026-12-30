@@ -134,3 +134,15 @@ parts:
   cover_lcsc: C5167295
   datasheet: https://www.te.com/en/product-2118728-2.html
   description: RF shield, 29.36 x 18.50 mm frame, 7.2 mm high with cover 2118727-2. Connect the frame to GND
+
+- part_id: CONN-HEADER-1X12-WUERTH-61301211121
+  type: connector
+  symbol: Connector_Generic:Conn_01x12
+  footprint: Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical
+  value: Conn_01x12
+  pitch: 2.54mm
+  mouser: 710-61301211121
+  manufacturer: Wurth Elektronik
+  mpn: 61301211121
+  datasheet: https://www.we-online.com/components/products/datasheet/61301211121.pdf
+  description: Pin header 1x12, 2.54 mm, vertical, through hole

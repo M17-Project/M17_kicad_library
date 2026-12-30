@@ -10,8 +10,15 @@ SCH := $(BOARD).kicad_sch
 PCB := $(BOARD).kicad_pcb
 M17BOARD := python3 $(LIB)/tools/m17board
 FAB_HOUSE ?= jlcpcb
-RENDER_ARGS ?= --quality high --background transparent -w 1440 -h 1080
-DOCKER_IMAGE ?= ghcr.io/slintak/kicad-builder:10.0.7
+# kicad-fab (kicad-builder 1.0.7 or newer) makes the renders if it is installed. If you set
+# RENDER_ARGS or do not have it, kicad-cli makes them.
+ifeq ($(origin RENDER_ARGS),undefined)
+RENDER_FAB := $(shell v=$$(kicad-fab --version 2>/dev/null | sed -n 's/^kicad-fab //p'); \
+	[ -n "$$v" ] && printf '1.0.7\n%s\n' "$$v" | sort -V -C && echo yes)
+endif
+# Without the preset, kicad-cli draws only the layers of the last plot, so the copper can be missing.
+RENDER_ARGS ?= --preset follow_pcb_editor --quality high --background transparent -w 1440 -h 1080
+DOCKER_IMAGE ?= ghcr.io/slintak/kicad-builder:10.0.9-1.0.7
 
 PRO := $(BOARD).kicad_pro
 # A board with a text in the KiCad text variable WIP_MARK is not ready to order (see the library README).
@@ -83,9 +90,14 @@ $(OUT)/fab/$(BOARD)_gerbers.zip: $(PCB) $(PRO)
 render: $(OUT)/render/$(BOARD)-top.png
 $(OUT)/render/$(BOARD)-top.png: $(PCB)
 	@mkdir -p $(@D)
+ifeq ($(RENDER_FAB),yes)
+	tmp=$$(mktemp -d) && kicad-fab render --out $$tmp . && mv $$tmp/render/*.png $(@D)/ && \
+		rmdir $$tmp/render $$tmp
+else
 	kicad-cli pcb render $(RENDER_ARGS) --side top -o $@ $<
 	kicad-cli pcb render $(RENDER_ARGS) --side bottom -o $(OUT)/render/$(BOARD)-bottom.png $<
 	kicad-cli pcb render $(RENDER_ARGS) --side top --rotate "315,0,315" -o $(OUT)/render/$(BOARD)-preview.png $<
+endif
 
 lib-update:
 	git submodule update --init --remote $(LIB)

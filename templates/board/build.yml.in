@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     container:
-      image: ghcr.io/slintak/kicad-builder:10.0.7
+      image: ghcr.io/slintak/kicad-builder:10.0.9-1.0.7
     steps:
       - name: Check out the repository and the library
         uses: actions/checkout@v7

@@ -22,3 +22,83 @@ parts:
   mpn: 2N7002KT1G
   datasheet: https://www.onsemi.com/pdf/datasheet/2n7002k-d.pdf
   description: Small-signal N-channel MOSFET, 60V, 380mA, SOT-23
+
+- part_id: LOGIC-SN74LVC1GU04DBVR
+  type: logic
+  symbol: 74xGxx:74LVC1GU04
+  footprint: Package_TO_SOT_SMD:SOT-23-5
+  value: 74LVC1GU04
+  function: unbuffered inverter
+  supply_voltage: 1.65V-5.5V
+  package: SOT-23-5_DBV
+  lcsc: C81934
+  mouser: 595-SN74LVC1GU04DBVR
+  manufacturer: Texas Instruments
+  mpn: SN74LVC1GU04DBVR
+  datasheet: https://www.ti.com/lit/ds/symlink/sn74lvc1gu04.pdf
+  description: Single unbuffered inverter, 1.65V-5.5V, for crystal and clock input amplifiers, SOT-23-5
+  # Drop-in alternate: same DBV pinout (NC 1, A 2, GND 3, Y 4, VCC 5).
+  alternates:
+    - manufacturer: Nexperia
+      mpn: 74LVC1GU04GV
+      mouser: 771-LVC1GU04GV125
+
+- part_id: LOGIC-74LVC1G17GV
+  type: logic
+  symbol: 74xGxx:74LVC1G17
+  footprint: Package_TO_SOT_SMD:SOT-23-5
+  value: 74LVC1G17
+  function: Schmitt trigger buffer
+  supply_voltage: 1.65V-5.5V
+  package: SOT-753
+  lcsc: C6076
+  mouser: 771-LVC1G17GV125
+  manufacturer: Nexperia
+  mpn: 74LVC1G17GV,125
+  datasheet: https://assets.nexperia.com/documents/data-sheet/74LVC1G17.pdf
+  description: Single Schmitt trigger buffer, 1.65V-5.5V, SOT-753 (SOT-23-5)
+  # Drop-in alternate: same SOT-23-5 pinout (NC 1, A 2, GND 3, Y 4, VCC 5).
+  alternates:
+    - manufacturer: Texas Instruments
+      mpn: SN74LVC1G17DBVR
+      mouser: 595-SN74LVC1G17DBVR
+      lcsc: C7836
+
+- part_id: LED-0603-GREEN-WUERTH
+  type: led
+  symbol: Device:LED
+  footprint: LED_SMD:LED_0603_1608Metric
+  value: green
+  package: 0603
+  lcsc: C6848499
+  mouser: 710-150060VS75000
+  manufacturer: Wurth Elektronik
+  mpn: 150060VS75000
+  datasheet: https://www.we-online.com/components/products/datasheet/150060VS75000.pdf
+  description: LED 0603 green, water clear
+
+- part_id: LED-0603-YELLOW-WUERTH
+  type: led
+  symbol: Device:LED
+  footprint: LED_SMD:LED_0603_1608Metric
+  value: yellow
+  package: 0603
+  lcsc: C6784997
+  mouser: 710-150060YS75000
+  manufacturer: Wurth Elektronik
+  mpn: 150060YS75000
+  datasheet: https://www.we-online.com/components/products/datasheet/150060YS75000.pdf
+  description: LED 0603 yellow, water clear
+
+- part_id: LED-0603-RED-WUERTH
+  type: led
+  symbol: Device:LED
+  footprint: LED_SMD:LED_0603_1608Metric
+  value: red
+  package: 0603
+  lcsc: C3030991
+  mouser: 710-150060RS75000
+  manufacturer: Wurth Elektronik
+  mpn: 150060RS75000
+  datasheet: https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
+  description: LED 0603 red, water clear

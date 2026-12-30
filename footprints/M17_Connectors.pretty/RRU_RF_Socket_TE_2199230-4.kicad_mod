@@ -337,6 +337,7 @@
 	)
 	(fp_text user "2230"
 		(at -6.5 28.5 0)
+		(unlocked yes)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -426,6 +427,7 @@
 	)
 	(fp_text user "2242"
 		(at -6.5 40.5 0)
+		(unlocked yes)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -455,6 +457,7 @@
 	)
 	(fp_text user "2260"
 		(at -6.5 58.5 0)
+		(unlocked yes)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -879,6 +882,7 @@
 	)
 	(fp_text user "RRU RF modules only."
 		(at 0 7.54 0)
+		(unlocked yes)
 		(layer "F.SilkS")
 		(effects
 			(font

@@ -125,3 +125,11 @@ def test_rru_card_previews_line_up_with_standoff_holes():
         y = -float(str(offset[2])) - float(str(find(notch, "start")[2]))
         assert y == int(length[-2:]) - 0.25
         assert (float(str(offset[1])), y) in {xy(p) for p in pads(SOCKET) if not p[1]}
+
+
+def test_rru_socket_silk_text_turns_with_the_drawing():
+    # KiCad keeps footprint text upright by default. On a rotated socket the labels would
+    # then turn 180 degrees against the drawing. "unlocked" turns them with the footprint.
+    path = ROOT / "footprints" / "M17_Connectors.pretty" / f"{SOCKET}.kicad_mod"
+    texts = [t for t in find_all(parse(path.read_text()), "fp_text") if find(t, "layer")[1] == "F.SilkS"]
+    assert texts and all(find(t, "unlocked") is not None for t in texts)

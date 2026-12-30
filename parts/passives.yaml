@@ -381,6 +381,36 @@ parts:
   datasheet: https://www.uni-royal.cn/en/images/userfile/file/1787191973c56505e6d9ab55c7.pdf
   description: 0402 thick film resistor, 62.5mW, ±100ppm/℃, -55℃~+155℃
 
+- part_id: RES-470K-0402
+  type: resistor
+  symbol: Device:R
+  footprint: Resistor_SMD:R_0402_1005Metric
+  value: 470k
+  tolerance: ±1%
+  power: 0.063W
+  technology: Thick Film
+  lcsc: C137976
+  mouser: 603-RC0402FR-07470KL
+  manufacturer: Yageo
+  mpn: RC0402FR-07470KL
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  description: 0402 470kΩ ±1% resistor
+
+- part_id: RES-0R02-1206-WSL
+  type: resistor
+  symbol: Device:R
+  footprint: Resistor_SMD:R_1206_3216Metric
+  value: 20m
+  tolerance: ±1%
+  power: 0.25W
+  technology: Metal Strip
+  lcsc: C844895
+  mouser: 71-WSL1206R0200FEA
+  manufacturer: Vishay
+  mpn: WSL1206R0200FEA
+  datasheet: https://www.vishay.com/docs/30100/wsl.pdf
+  description: Current sense resistor 20mΩ ±1% 0.25W 1206
+
 - part_id: RES-1M-0402
   type: resistor
   symbol: Device:R
@@ -1269,6 +1299,24 @@ parts:
   datasheet: https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA0018_PDF_FERRITEBEADINDUCTORTYPEFILTER
   package: 258
   description: Ferrite bead 600R at 100MHz, 0402, 900mA at 85°C, 500mA at 125°C, 230mR max DCR
+
+- part_id: FB-600R-1206-BLM31KN
+  type: ferrite_bead
+  symbol: Device:FerriteBead
+  footprint: Inductor_SMD:L_1206_3216Metric
+  value: 600R@100MHz
+  impedance: 600R@100MHz
+  tolerance: ±25%
+  dcr: 38mR_typ
+  current: 2.9A
+  technology: Ferrite
+  lcsc: C668306
+  mouser: 81-BLM31KN601SN1L
+  manufacturer: Murata Electronics
+  mpn: BLM31KN601SN1L
+  datasheet: https://www.murata.com/en-us/products/productdetail?partno=BLM31KN601SN1L
+  package: 1206
+  description: Ferrite bead 600R at 100MHz, 1206, 2.9A, for power lines
 
 - part_id: IND-RF-2N4-0402-LQW15AN
   type: inductor

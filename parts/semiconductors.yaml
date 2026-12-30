@@ -102,3 +102,17 @@ parts:
   mpn: 150060RS75000
   datasheet: https://www.we-online.com/components/products/datasheet/150060RS75000.pdf
   description: LED 0603 red, water clear
+
+- part_id: ESD-TPD2E2U06DRLR
+  type: esd_protection
+  symbol: Power_Protection:TPD2E2U06DRL
+  footprint: Package_TO_SOT_SMD:SOT-553
+  value: TPD2E2U06
+  package: SOT-553
+  voltage: 5.5V
+  lcsc: C1972959
+  mouser: 595-TPD2E2U06DRLR
+  manufacturer: Texas Instruments
+  mpn: TPD2E2U06DRLR
+  datasheet: https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf
+  description: Dual ESD protection for USB 2.0 data lines, 5.5 V, 1.5 pF, SOT-553. It has no supply pin

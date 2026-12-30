@@ -146,3 +146,15 @@ parts:
   mpn: 61301211121
   datasheet: https://www.we-online.com/components/products/datasheet/61301211121.pdf
   description: Pin header 1x12, 2.54 mm, vertical, through hole
+
+- part_id: CONN-USB-C-GCT-USB4105-GF-A
+  type: connector
+  symbol: Connector:USB_C_Receptacle_USB2.0_16P
+  footprint: Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal
+  value: USB4105-GF-A
+  lcsc: C3020560
+  mouser: 640-USB4105-GF-A
+  manufacturer: GCT
+  mpn: USB4105-GF-A
+  datasheet: https://gct.co/files/drawings/usb4105.pdf
+  description: USB Type-C receptacle, USB 2.0, 16 contacts, right angle, top mount SMT with through hole shell stakes

@@ -753,7 +753,7 @@
 		(size 0.35 1.5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(pinfunction "GPIO7_41")
+		(pinfunction "USB_D+_41")
 		(pintype "passive")
 	)
 	(pad "42" connect roundrect
@@ -769,7 +769,7 @@
 		(size 0.35 1.5)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.2)
-		(pinfunction "GPIO8_43")
+		(pinfunction "USB_D-_43")
 		(pintype "passive")
 	)
 	(pad "44" connect roundrect

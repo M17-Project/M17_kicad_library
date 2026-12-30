@@ -32,14 +32,15 @@ def test_rru_pinout():
         12: "UART_RX", 14: "UART_TX", 17: "RF_TX_EN", 19: "RF_RX_EN",
         38: "I2S_BCLK", 42: "I2S_RX", 44: "I2S_TX", 46: "I2S_WS",
         51: "SPI_MOSI", 53: "SPI_MISO", 61: "SPI_SCK", 65: "REF_10M", 69: "RF_PPS",
+        41: "USB_D+", 43: "USB_D-",
     })
-    gpio = (13, 18, 20, 23, 34, 35, 37, 41, 43, 49, 50, 52, 60, 62, 47, 54,
+    gpio = (13, 18, 20, 23, 34, 35, 37, None, None, 49, 50, 52, 60, 62, 47, 54,
             58, 64, 66, 68, 55, 57)
     alternates = {
         34: "I2S_MCLK", 41: "I2S_RX2", 43: "I2S_TX2", 47: "SPI_CS1", 49: "SPI_CS0",
         51: "SPI_IO0", 53: "SPI_IO1", 55: "SPI_IO2", 57: "SPI_IO3",
     }
-    expected.update({pin: f"GPIO{i}" for i, pin in enumerate(gpio)})
+    expected.update({pin: f"GPIO{i}" for i, pin in enumerate(gpio) if pin})
     assert set(expected) == CONTACTS
     for name in ("RRU_RF_Card", "RRU_RF_Socket"):
         pins = [p for u in find_all(symbols[name], "symbol") for p in find_all(u, "pin")]
@@ -49,6 +50,13 @@ def test_rru_pinout():
             assert names.pop("MP") == "MP"
         assert names == {str(k): v for k, v in expected.items()}
         assert all(str(p[1]) == "passive" for p in pins)
+        # Each supply is one visible pin with the other contacts stacked under it, side by side on the top.
+        at = {find(p, "number")[1]: tuple(float(str(v)) for v in find(p, "at")[1:]) for p in pins}
+        visible = {find(p, "number")[1] for p in pins if find(p, "hide") is None}
+        assert {at[n] for n in ("1", "2")} == {(0, 48.26, 270)}
+        assert {at[n] for n in ("72", "73", "74", "75")} == {(5.08, 48.26, 270)}
+        assert {"1", "72"} <= visible and not {"2", "73", "74", "75"} & visible
+        assert len({at[n] for n in visible}) == len(visible)
 
         assert {
             int(find(p, "number")[1]): alt[1] for p in pins for alt in find_all(p, "alternate")

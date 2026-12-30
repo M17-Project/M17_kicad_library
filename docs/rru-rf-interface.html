@@ -13,7 +13,7 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 </style></head>
 <body><header><small>M17 PROJECT • RRU V2 • RF INTERFACE</small>
 <h1>RF card and socket</h1>
-<p>67 contacts · 21 grounds · 22 GPIOs including shared functions · Key E · 2230, 2242 and 2260 cards</p>
+<p>67 contacts · 21 grounds · 20 GPIOs including shared functions · Key E · 2230, 2242 and 2260 cards</p>
 <aside><b>RRU RF modules only.</b> The connector uses the M.2 Key E form factor with a custom electrical pinout. Standard M.2 devices are incompatible.</aside>
 <nav><a href="#map">Contact map</a><a href="#power">Power budget</a><a href="#wiring">Board design</a><a href="#bus">Bus modes</a><a href="#pins">Pin table</a></nav></header>
 <section id="map"><h2>Contact map</h2>
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 <p>Route the clocks over continuous reference planes. Place any series damping at the driver. Put return vias close to transitions. Connect all power contacts with short paths of similar resistance.</p></article>
 <article><h3>RF module • edge fingers</h3>
 <p>Use RRU-RF-CARD-2230, RRU-RF-CARD-2242 or RRU-RF-CARD-2260 on a 0.8 mm PCB. Connect the ID EEPROM to pins 5 and 7. Check the combined pull-up resistance on the shared bus. Keep peripherals on pins 6 and 8. Document the supply requirements, pin directions, startup levels, clock source and active polarities.</p>
-<p>Leave unused signal pins open. Keep the PA off during startup. The SX1255 example uses GPIO1 and GPIO2 for the two attenuator latches, GPIO9 for chip select and GPIO12 and GPIO13 for the PLL. Pin 11 resets the SX1255. The card controls TX and RX through SPI. Pins 17 and 19 remain open on this card.</p></article></div></section>
+<p>Leave unused signal pins open. Keep the PA off during startup. The SX1255 example uses GPIO1 and GPIO2 for the two attenuator latches, GPIO9 for chip select, GPIO10 for DIO0 and GPIO12 and GPIO13 for the PLL. Pin 11 resets the SX1255. The card controls TX and RX through SPI. Pins 17 and 19 remain open on this card.</p></article></div></section>
 <section id="bus"><h2>Bus modes</h2><div class="grid">
 <article><h3>SPI and Quad SPI</h3>
 <p>For full duplex SPI the host drives SCK (61) and MOSI (51) and reads MISO (53). GPIO9 (49) and GPIO14 (47) can select two devices. Each device must release MISO when deselected.</p>
@@ -45,8 +45,12 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 <p>Check that the host supports Quad SPI on these pins and can use it alongside any external memory. Ordinary SPI with two spare GPIOs does not provide hardware Quad SPI.</p></article>
 <article><h3>I2S and digital I/Q</h3>
 <p>RX and TX refer to the host. Share BCLK (38) and WS (46) between RX (42) and TX (44) for full duplex. Use one data line for simplex. With two 32-bit slots at 48 kHz, BCLK is 3.072 MHz. A device that needs a 256 × sample rate clock uses 12.288 MHz on MCLK (34).</p>
-<p>Only one end drives BCLK and WS. The SX1255 in mode B2 drives both. I_OUT carries I and Q to RX and I_IN receives TX. It uses its own oscillator. For a codec the host may instead supply the clocks. RX2 (41) and TX2 (43) allow separate lanes with compatible hardware. TDM can share one lane if both ends agree on frame format and slots.</p>
-<p>Choose MCU pins that support the required clock direction and simultaneous input and output. Check the pin multiplexer and DMA channels against the other peripherals on the main board.</p></article></div>
+<p>Only one end drives BCLK and WS. The SX1255 in mode B2 drives both. I_OUT carries I and Q to RX and I_IN receives TX. It uses its own oscillator. For a codec the host may instead supply the clocks. RX2 (41) and TX2 (43) allow separate lanes with compatible hardware, if the USB on these pins is not used. TDM can share one lane if both ends agree on frame format and slots.</p>
+<p>Choose MCU pins that support the required clock direction and simultaneous input and output. Check the pin multiplexer and DMA channels against the other peripherals on the main board.</p></article>
+<article><h3>USB</h3>
+<p>USB 2.0 uses D+ (41) and D- (43). The two contacts are next to each other on the component side of the card, between the grounds on 39 and 45. The host is on the main board and the device on the card.</p>
+<p>Route D+ and D- as a 90 Ω differential pair over a continuous ground plane on both boards, with equal lengths and few vias. The connector has no VBUS contact, so the card takes its power from the 3.3 V and 5 V rails. A device that checks VBUS has to get it from one of these rails. If a card does not use USB, leave both contacts open.</p>
+<p>The numbers GPIO7 and GPIO8 are not used, because these two pins had them before. The other GPIOs keep their numbers.</p></article></div>
 <p><a href="https://www.st.com/resource/en/application_note/an4760-introduction-to-quadspi-interface-for-stm32-mcus-and-mpus-stmicroelectronics.pdf">ST AN4760</a><a href="https://www.nxp.com/docs/en/user-manual/UM11732.pdf">I2S specification</a><a href="https://www.semtech.com/products/wireless-rf/lora-core/sx1255">SX1255</a></p></section>
 <section id="pins"><h2>Pin table</h2><p>The host is the controller on the main board. The layer column refers to the RF card. The example column shows the SX1255 net or a dash for an unused contact. Shared functions replace the default GPIO or SPI role.</p>
 <label>Filter contacts <input type="search" placeholder="Pin, net or function"></label>
@@ -83,16 +87,16 @@ table{width:100%;border-collapse:collapse;font-size:.92em}td,th{padding:.52em .6
 <tr id="p38"><td>38</td><td>B.Cu</td><td>I2S_BCLK</td><td>—</td><td>I2S_BCLK</td><td>Clock source</td><td>Bit clock. The SX1255 drives it from CK_OUT in mode B2.</td></tr>
 <tr id="p39"><td>39</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
 <tr id="p40"><td>40</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
-<tr id="p41"><td>41</td><td>F.Cu</td><td>GPIO7</td><td>I2S_RX2</td><td>SX_DIO0</td><td>Card profile</td><td>Second sample lane from card to host. The SX1255 uses this pin for DIO0 instead.</td></tr>
+<tr id="p41"><td>41</td><td>F.Cu</td><td>USB_D+</td><td>I2S_RX2</td><td>—</td><td>Both</td><td>USB 2.0 data. The main board is the host. Alternate use as the second sample lane from card to host.</td></tr>
 <tr id="p42"><td>42</td><td>B.Cu</td><td>I2S_RX</td><td>—</td><td>I2S_RX</td><td>Card → host</td><td>Receive samples. Connect card serial output to the controller input.</td></tr>
-<tr id="p43"><td>43</td><td>F.Cu</td><td>GPIO8</td><td>I2S_TX2</td><td>—</td><td>Card profile</td><td>Second sample lane from host to card. Requires matching peripheral support.</td></tr>
+<tr id="p43"><td>43</td><td>F.Cu</td><td>USB_D-</td><td>I2S_TX2</td><td>—</td><td>Both</td><td>USB 2.0 data. The main board is the host. Alternate use as the second sample lane from host to card.</td></tr>
 <tr id="p44"><td>44</td><td>B.Cu</td><td>I2S_TX</td><td>—</td><td>I2S_TX</td><td>Host → card</td><td>Transmit samples. Connect controller output to the card serial input.</td></tr>
 <tr id="p45"><td>45</td><td>F.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
 <tr id="p46"><td>46</td><td>B.Cu</td><td>I2S_WS</td><td>—</td><td>I2S_WS</td><td>Clock source</td><td>Word select or frame sync. The SX1255 drives it from DIO2.</td></tr>
 <tr id="p47"><td>47</td><td>F.Cu</td><td>GPIO14</td><td>SPI_CS1</td><td>—</td><td>Card profile</td><td>Optional second chip select. Use a defined inactive level at reset.</td></tr>
 <tr id="p48"><td>48</td><td>B.Cu</td><td>GND</td><td>—</td><td>GND</td><td>Return</td><td>Connect to the ground plane on both boards. Keep the return path short.</td></tr>
 <tr id="p49"><td>49</td><td>F.Cu</td><td>GPIO9</td><td>SPI_CS0</td><td>SX_CS</td><td>Card profile</td><td>Optional primary chip select. Active low on the SX1255.</td></tr>
-<tr id="p50"><td>50</td><td>B.Cu</td><td>GPIO10</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
+<tr id="p50"><td>50</td><td>B.Cu</td><td>GPIO10</td><td>—</td><td>SX_DIO0</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
 <tr id="p51"><td>51</td><td>F.Cu</td><td>SPI_MOSI</td><td>SPI_IO0</td><td>SPI_MOSI</td><td>Host → card</td><td>Controller data output. Bidirectional IO0 in Quad SPI.</td></tr>
 <tr id="p52"><td>52</td><td>B.Cu</td><td>GPIO11</td><td>—</td><td>—</td><td>Card profile</td><td>General purpose I/O. Specify direction, drive mode and reset state.</td></tr>
 <tr id="p53"><td>53</td><td>F.Cu</td><td>SPI_MISO</td><td>SPI_IO1</td><td>SPI_MISO</td><td>Card → host</td><td>Controller data input. Release when deselected. Bidirectional IO1 in Quad SPI.</td></tr>
@@ -132,7 +136,7 @@ function draw() {
     const [i, layer, name, alt, sx] = Array.from(tr.cells, c=>c.textContent);
     let net = mode === 'sx' ? sx : name;
     if ((mode === 'spi' && alt.startsWith('SPI')) || (mode === 'audio' && alt.startsWith('I2S'))) net = alt;
-    const color = net==='GND'?'#41566a':net==='—'?'#253848':net.startsWith('+')?'#ffae79':net.startsWith('I2S')?'#61e1c4':net.startsWith('SPI')?'#8ebcff':/^(RF_PPS|REF_10M)$/.test(net)?'#ffdf80':/^(ID_|RF_S)/.test(net)?'#d8aafa':net.startsWith('GPIO')?'#bdccd4':'#e9b9ba';
+    const color = net==='GND'?'#41566a':net==='—'?'#253848':net.startsWith('+')?'#ffae79':net.startsWith('I2S')?'#61e1c4':net.startsWith('SPI')?'#8ebcff':net.startsWith('USB')?'#c3e88d':/^(RF_PPS|REF_10M)$/.test(net)?'#ffdf80':/^(ID_|RF_S)/.test(net)?'#d8aafa':net.startsWith('GPIO')?'#bdccd4':'#e9b9ba';
     const ink = ['GND','—'].includes(net)?'white':'#102537';
     svg += `<g tabindex="0" role="button" aria-label="Pin ${i} ${net}" transform="translate(${x(i)} ${(i%2===1)!==socket?18:216})"><rect y="0" x="-15" width="30" height="174" rx="4" fill="${color}"/><text x="0" y="23" text-anchor="middle" fill="${ink}">${i}</text><text transform="translate(5,102) rotate(-90)" text-anchor="middle" fill="${ink}">${net}</text></g>`;
   }
